@@ -49,7 +49,35 @@ Alle drei GPT-5.6-Backends (Luna, Terra, Sol) gibt es in LiveKit Inference. Bei 
    - `qwen4-max`: 1,425 $ Eingabe, 4,275 $ Ausgabe
 
    Beide haben Reasoning standardmäßig an. Für Sprache ist das zu langsam und muss im Test aus oder auf `low` stehen.
-6. **Neuere OpenAI-Backends.** Inference bietet auch GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra und andere an. Ob sie als GPT-Live-Backend geprüft werden, entscheidet Denis.
+6. **Neuere OpenAI-Backends.** Inference bietet auch GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra und andere an. Denis hat am 2026-12-13 entschieden: Sie kommen mit in den Benchmark.
+
+## Backends für GPT-Live im Vergleich (Vorauswahl)
+
+Quelle: OpenRouter-MCP, gelesen am 2026-12-13 um 21:30 Uhr. Preise je 1 Mio. Tokens beim Anbieter OpenAI, Standard-Stufe. Latenz: Zeit bis zum ersten Token, Median der letzten 30 Minuten bei OpenAI über OpenRouter. Index: Artificial Analysis Intelligence Index. Alle sechs Backends sind in LiveKit Inference verfügbar und unterstützen `tools` und `tool_choice`.
+
+| Backend | Eingabe | Ausgabe | Latenz p50 | Index | Einordnung |
+| --- | --- | --- | --- | --- | --- |
+| `gpt-5.6-luna` | 0,20 $ | 1,20 $ | 1,3 s | 24 | heute in StepSales, Bezugswert |
+| `gpt-5.6-terra` | 2,00 $ | 12,00 $ | nicht gemessen | 32 | teurer und schwächer als `gpt-6.1-terra` |
+| `gpt-5.6-sol` | 5,00 $ | 30,00 $ | nicht gemessen | keine Angabe | teuerstes, nicht nötig für eine Meldung je Lage |
+| `gpt-6-luna` | 0,10 $ | 0,50 $ | 1,4 s | 28 | halb so teuer wie `gpt-5.6-luna`, etwas stärker |
+| `gpt-6-sol` | 2,00 $ | 10,00 $ | 1,4 s | 44 | teurer und schwächer als `gpt-6.1-terra` |
+| `gpt-6.1-terra` | 1,00 $ | 5,00 $ | 1,7 s | 51 | stärkstes der sechs, mittlerer Preis |
+
+**Vorauswahl (Annahme, nicht gemessen):** Für das Modul zählen eine zuverlässige Meldung zur richtigen Zeit und eine kurze Latenz. Eine Meldung ist klein, der Preis je Gespräch ist daher bei allen gering. Drei Backends lohnen den Benchmark:
+
+1. `gpt-6-luna` – wahrscheinlich die beste Wahl, wenn es die Lagen sicher erkennt. Es ist billiger und laut Index stärker als der heutige Wert.
+2. `gpt-6.1-terra` – falls Luna Lagen übersieht oder Fehlalarme gibt.
+3. `gpt-5.6-luna` – als Bezugswert, weil StepSales es heute nutzt.
+
+`gpt-5.6-terra`, `gpt-5.6-sol` und `gpt-6-sol` sind nach Preis und Index schlechter als eine der drei. Sie bleiben nur drin, wenn Denis das will.
+
+Grenzen der Vorauswahl:
+
+- Der Index misst allgemeines Können, nicht das Erkennen einer Gesprächslage im Telefonat. Deutsch und Bosnisch misst er nicht.
+- Die Latenz ist die von OpenRouter, nicht die von GPT-Live über LiveKit Inference.
+- Alle Backends haben Reasoning standardmäßig auf `medium`. Für Sprache wohl `low` oder `none`; der Benchmark prüft beide Stufen.
+- Das Backend arbeitet für alle Tools des Agenten, nicht nur für `update_hormones`. Ein Wechsel in StepSales ist eine Änderung an den Agent-Einstellungen und folgt dort den Änderungsregeln.
 
 ## Benchmark (Stufe 2, Entwurf)
 
@@ -72,6 +100,6 @@ Aufbau:
 
 ## Offene Fragen an Denis
 
-1. Kommen die neueren Backends (GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra) mit in den Benchmark?
+1. Benchmark mit den drei Backends aus der Vorauswahl oder mit allen sechs?
 2. Budget für den Benchmark-Lauf und welche API-Schlüssel: LiveKit Cloud, Anthropic, OpenRouter?
 3. Welche bosnischen Szenarien? Prompting bleibt bei Denis.
