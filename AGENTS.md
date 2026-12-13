@@ -6,7 +6,7 @@ Vertrag für alle Coding-Agents (Claude Code, Codex, Cursor …) und Menschen, d
 
 Python-Paket für LiveKit-Voice-Agents: Gesprächslage als Zustand aus fünf Hormonwerten, ein Kern für alle Agenten, ein Adapter je Modell, ein Profil je Agent. Ausgelagert aus StepSales v2 (`dsactivi-2/StepSales_v2`, #360, ADR-0033). Owner: Denis.
 
-Wer das Paket in einen **anderen** Agenten einbauen will: Skill [`skills/voice-hormones-einbau/SKILL.md`](skills/voice-hormones-einbau/SKILL.md) und [`docs/EINBAU.md`](docs/EINBAU.md). Dieses Dokument regelt die Arbeit **an** diesem Repo.
+Wer das Paket in einen **anderen** Agenten einbauen will: Skill [`plugins/voice-hormones/skills/voice-hormones-einbau/SKILL.md`](plugins/voice-hormones/skills/voice-hormones-einbau/SKILL.md) und [`docs/EINBAU.md`](docs/EINBAU.md). Dieses Dokument regelt die Arbeit **an** diesem Repo.
 
 ## Aufbau
 
@@ -23,9 +23,9 @@ src/voice_hormones/
   profiles/*.toml eingebaute Profile
 tests/            ohne Netz; golden_stepsales.json = Verläufe aus StepSales v2
 docs/             EINBAU.md, PROFIL.md, ADAPTER.md
-skills/           Skills für Coding-Agenten: Einbau, Profil, Anweisungen (docs/SKILLS.md)
-.claude-plugin/   Plugin und Marktplatz für Claude Code
-.codex-plugin/    Plugin-Manifest für Codex
+plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Einbau, Profil, Anweisungen (docs/SKILLS.md)
+.claude-plugin/   Marktplatz für Claude Code
+.agents/plugins/  Marktplatz für Codex
 ```
 
 ## Regeln

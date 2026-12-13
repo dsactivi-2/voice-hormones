@@ -1,0 +1,20 @@
+{
+  "name": "activi-voice-hormones",
+  "interface": {
+    "displayName": "activi voice-hormones"
+  },
+  "plugins": [
+    {
+      "name": "voice-hormones",
+      "source": {
+        "source": "local",
+        "path": "./plugins/voice-hormones"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

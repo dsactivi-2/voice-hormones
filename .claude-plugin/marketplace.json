@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "voice-hormones",
-      "source": "./",
+      "source": "./plugins/voice-hormones",
       "description": "Einbau, Profil und Anweisungen für voice-hormones"
     }
   ]

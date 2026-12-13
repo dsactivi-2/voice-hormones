@@ -87,7 +87,7 @@ claude plugin marketplace add dsactivi-2/voice-hormones
 claude plugin install voice-hormones@activi-voice-hormones
 ```
 
-Der Skill [`skills/voice-hormones-einbau`](skills/voice-hormones-einbau/SKILL.md) führt Schritt für Schritt durch den Einbau in einen anderen Agenten, auch in einer neuen Sitzung oder einem anderen Konto. Arbeitsregeln für dieses Repo: [`AGENTS.md`](AGENTS.md).
+Der Skill [`voice-hormones-einbau`](plugins/voice-hormones/skills/voice-hormones-einbau/SKILL.md) führt Schritt für Schritt durch den Einbau in einen anderen Agenten, auch in einer neuen Sitzung oder einem anderen Konto. Arbeitsregeln für dieses Repo: [`AGENTS.md`](AGENTS.md).
 
 ## Grenzen
 

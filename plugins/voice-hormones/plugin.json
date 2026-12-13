@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "voice-hormones",
+  "version": "0.1.0",
+  "description": "Skills für Coding-Agenten: voice-hormones (Gesprächslage) in LiveKit-Voice- und Chat-Agenten einbauen, Profil einrichten und konfigurieren, Anweisungen schreiben.",
+  "author": {
+    "name": "Denis Selmanovic"
+  },
+  "repository": "https://github.com/dsactivi-2/voice-hormones",
+  "keywords": ["livekit", "voice-agent", "voice-hormones"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "voice-hormones",
+        "shortDescription": "Gesprächslage in Voice- und Chat-Agenten einbauen, Profil einrichten, Anweisungen schreiben",
+        "developerName": "Denis Selmanovic",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Bau voice-hormones in diesen Agenten ein.",
+          "Richte ein voice-hormones-Profil für diesen Agenten ein.",
+          "Schreib die Lage-Hinweise für dieses Profil."
+        ]
+      }
+    }
+  }
+}

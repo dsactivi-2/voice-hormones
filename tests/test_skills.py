@@ -1,20 +1,25 @@
-"""Skills und Plugin-Manifeste für Coding-Agenten (ohne Netz)."""
+"""Plugin für Coding-Agenten: Skills, Manifeste und Marktplätze (ohne Netz)."""
 
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+PLUGIN = ROOT / "plugins" / "voice-hormones"
+SKILLS = sorted(p for p in (PLUGIN / "skills").iterdir() if p.is_dir())
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def frontmatter(path: Path) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
     assert text.startswith("---\n"), path
-    head = text.split("---\n", 2)[1]
     fields = {}
-    for line in head.splitlines():
+    for line in text.split("---\n", 2)[1].splitlines():
         key, _, value = line.partition(":")
         fields[key.strip()] = value.strip()
     return fields
@@ -35,17 +40,31 @@ def test_skill_frontmatter(skill: Path) -> None:
     assert 20 < len(fields["description"]) <= 1024
 
 
-def test_manifests() -> None:
-    claude = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-    codex = json.loads((ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    assert claude["name"] == codex["name"] == "voice-hormones"
-    assert market["plugins"][0]["name"] == claude["name"]
-    assert market["plugins"][0]["source"] == "./"
-    assert codex["skills"] == "./skills/"
-    version = next(
-        line.split('"')[1]
-        for line in (ROOT / "pyproject.toml").read_text(encoding="utf-8").splitlines()
-        if line.startswith("version")
-    )
-    assert claude["version"] == codex["version"] == version
+def test_manifests_and_versions() -> None:
+    claude = load(PLUGIN / ".claude-plugin" / "plugin.json")
+    portable = load(PLUGIN / "plugin.json")
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+        "version"
+    ]
+    assert claude["name"] == portable["name"] == "voice-hormones"
+    assert claude["version"] == portable["version"] == version
+    assert portable["$schema"].endswith("/1.0.0/plugin.schema.json")
+    interface = portable["extensions"]["com.openai"]["interface"]
+    assert isinstance(interface["defaultPrompt"], list)
+
+
+def test_claude_marketplace() -> None:
+    entry = load(ROOT / ".claude-plugin" / "marketplace.json")["plugins"][0]
+    assert entry["name"] == "voice-hormones"
+    assert (ROOT / entry["source"]).resolve() == PLUGIN
+
+
+def test_codex_marketplace() -> None:
+    entry = load(ROOT / ".agents" / "plugins" / "marketplace.json")["plugins"][0]
+    assert entry["name"] == "voice-hormones"
+    assert entry["source"]["source"] == "local"
+    assert entry["source"]["path"].startswith("./")
+    assert (ROOT / entry["source"]["path"]).resolve() == PLUGIN
+    assert entry["policy"]["installation"] in {"AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"}
+    assert entry["policy"]["authentication"] == "ON_INSTALL"
+    assert entry["category"]
