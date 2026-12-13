@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Benchmark: erfundene Test-Szenarien je eingebautem Profil unter `benchmark/szenarien/` (Entwurf), Recruiting zusätzlich auf Bosnisch; Test `tests/test_szenarien.py`.
 - Doku: `docs/MODELLE.md`, Recherche (Stufe 1, Entwurf) zu den Kandidaten GPT-Live 1.1 mit Luna, Terra und Sol, Gemini 3.8 Live, Gemini 4 Live, Grok Voice, Claude und Qwen 4 in der Kette; Plan für den Benchmark.
 - Doku: `docs/MODELLE.md`, Vergleich der GPT-Live-Backends (GPT-5.6 und GPT-6) mit Preis, Latenz und Vorauswahl.
 - CI: Workflow `Security` mit Secret-Scan (gitleaks) und Prüfung der Abhängigkeiten aus `uv.lock` (pip-audit), wie in StepSales v2; läuft bei PR, Push auf `main`, montags und von Hand.

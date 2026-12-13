@@ -1,0 +1,206 @@
+{
+  "profil": "stepsales_de",
+  "status": "ENTWURF, Stand 2026-12-13. Alle Sätze sind erfunden, keine echten Personen oder Gespräche. Welche Lage erwartet wird, ist Prompting und wird vom Owner des Agenten freigegeben.",
+  "regeln": {
+    "erwartet": "Lage, die das Modell nach dem letzten Satz der Person mit update_hormones meldet; null = keine Meldung (Gegenprobe).",
+    "art": "lage = Lagewechsel; gegenprobe = nichts melden; falle = ähnlich klingend, aber andere Lage"
+  },
+  "szenarien": [
+    {
+      "id": "sts-de-01",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Sie suchen gerade einen Lagerhelfer, richtig?"
+        },
+        {
+          "rolle": "person",
+          "text": "Ja, die Stelle ist seit Wochen offen, wir finden einfach niemanden."
+        }
+      ],
+      "erwartet": "interesse"
+    },
+    {
+      "id": "sts-de-02",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Wir könnten die Anzeige zusätzlich auf drei Portalen schalten."
+        },
+        {
+          "rolle": "person",
+          "text": "Was kostet das, und ab wann wäre das online?"
+        }
+      ],
+      "erwartet": "kaufsignal"
+    },
+    {
+      "id": "sts-de-03",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Gut, machen wir. Schicken Sie mir das Angebot."
+        }
+      ],
+      "erwartet": "kaufsignal"
+    },
+    {
+      "id": "sts-de-04",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich hab gleich ein Meeting, sagen Sie mir in einem Satz, worum es geht."
+        }
+      ],
+      "erwartet": "zeitdruck"
+    },
+    {
+      "id": "sts-de-05",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Das ist uns zu teuer, wir haben schon einen Vertrag mit einem anderen Anbieter."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "sts-de-06",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Nee, wir haben gerade keinen Bedarf. Vielleicht im Frühjahr."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "sts-de-07",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Das ist jetzt der dritte Anruf diese Woche! Lassen Sie mich doch mal in Ruhe arbeiten!"
+        }
+      ],
+      "erwartet": "gereizt"
+    },
+    {
+      "id": "sts-de-08",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Moment, bin ich hier mit einem Computer verbunden? Woher haben Sie überhaupt meine Nummer?"
+        }
+      ],
+      "erwartet": "skepsis"
+    },
+    {
+      "id": "sts-de-09",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ach, Sie sind ja nett. Wissen Sie, ich mach das hier seit zwanzig Jahren, das ist mein Familienbetrieb."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "sts-de-10",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Entschuldigung, mein Kollege, der die Stellen macht, ist letzte Woche bei einem Unfall gestorben."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "sts-de-11",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Kein Interesse. Und rufen Sie hier nie wieder an."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "sts-de-12",
+      "sprache": "de",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ehrlich gesagt läuft es gerade schlecht, die Zahlen sind mies, wir müssen sparen."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "sts-de-13",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Für welchen Standort ist die Stelle?"
+        },
+        {
+          "rolle": "person",
+          "text": "Für Augsburg."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "sts-de-14",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Darf ich kurz fragen, wie viele Bewerbungen Sie bisher hatten?"
+        },
+        {
+          "rolle": "person",
+          "text": "So fünf, sechs vielleicht."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "sts-de-15",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Hallo, ja, hier Müller, worum geht's?"
+        }
+      ],
+      "erwartet": null
+    }
+  ]
+}
