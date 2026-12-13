@@ -1,0 +1,13 @@
+# Changelog
+
+## [0.1.0] – 2026-12-13
+
+### Added
+- Kern aus StepSales v2 (#360) ausgelagert: Rechnung, Controller mit Tool `update_hormones`, Rücknahme bei nicht angekommenem Hinweis, Wiederholung bei endgültigen Profilen, Meldungen nacheinander.
+- Profile als TOML mit Prüfung; eingebaut: `stepsales_de` (1:1 wie StepSales v2, Golden-Test), Entwürfe `recruiting_de`, `support_de`, `projektmanagement_de`, `social_media_de`.
+- Adapter: `GPTLiveAdapter` (GPT-Live 1 und 1.1), `TurnAdapter` (Gemini 3.8 Live), `InstructionsAdapter` (Gemini 4 Live, Kette aus STT, LLM und TTS), `AutoAdapter`.
+- `install()`: Einbau in einem Schritt, Adapter aus der Modell-ID.
+- Text- und Chat-Agenten: `ChatContextAdapter` (LiveKit, hängt eine System-Nachricht an) und `CallbackAdapter` (eigener Chatbot).
+- Charakter je Agent: `install(..., baseline={...})` bzw. `HormoneProfile.tuned()`.
+- Kommandozeile: `liste`, `neu`, `pruefen`, `tabellen`, `simulieren`.
+- Doku: `README.md`, `docs/EINBAU.md`, `docs/PROFIL.md`, `docs/ADAPTER.md`, `AGENTS.md`; Skill `skills/voice-hormones-einbau`.
