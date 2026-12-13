@@ -22,7 +22,9 @@ src/voice_hormones/
   __main__.py     Kommandozeile: liste, neu, pruefen, tabellen, simulieren
   profiles/*.toml eingebaute Profile
 tests/            ohne Netz; golden_stepsales.json = Verläufe aus StepSales v2
-docs/             EINBAU.md, PROFIL.md, ADAPTER.md
+docs/             EINBAU.md, PROFIL.md, ADAPTER.md, MODELLE.md (Modell-Recherche), SKILLS.md (Plugin je Coding-Agent)
+benchmark/        erfundene Test-Szenarien je Profil (Entwurf)
+scripts/          skill-pakete.sh: Upload-Pakete für claude.ai (.plugin, .skill)
 plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Einbau, Profil, Anweisungen (docs/SKILLS.md)
 .claude-plugin/   Marktplatz für Claude Code
 .agents/plugins/  Marktplatz für Codex
@@ -44,7 +46,8 @@ plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Ein
 - `main` nur per PR. Branch `<type>/<kurz>`, Conventional Commits.
 - Versionen nach SemVer; jede Änderung in `CHANGELOG.md`; Releases als Git-Tag `vX.Y.Z`, damit Agenten eine feste Version installieren.
 - Ohne Freigabe des Owners nie: Release-Tag setzen, Force-Push, Löschen.
-- Doku im selben PR: neues Profil → `README.md` und `docs/PROFIL.md`; neuer Adapter → `docs/ADAPTER.md`, `README.md`, `kit.adapter_for` und Test.
+- Doku im selben PR: neues Profil → `README.md`, `docs/PROFIL.md`, Tabelle im Skill `voice-hormones-einbau` und Szenarien unter `benchmark/szenarien/`; neuer Adapter → `docs/ADAPTER.md`, `README.md`, `kit.adapter_for` und Test; Plugin oder Skill geändert → `docs/SKILLS.md`.
+- Neue Version: gleich setzen in `pyproject.toml`, `src/voice_hormones/__init__.py`, `plugins/voice-hormones/plugin.json`, `plugins/voice-hormones/.claude-plugin/plugin.json` und in den Einbau-Befehlen (`@vX.Y.Z` in `README.md`, `docs/EINBAU.md`, Skill `voice-hormones-einbau`); `tests/test_skills.py` prüft die Manifeste.
 
 ## Befehle
 

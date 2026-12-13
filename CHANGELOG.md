@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] – 2026-12-13
+
 ### Changed
 - Plugin in einen eigenen Ordner `plugins/voice-hormones/` verschoben (Skills jetzt unter `plugins/voice-hormones/skills/`). Ein Ordner für alle drei: `.claude-plugin/plugin.json` für Claude, `plugin.json` im Format Agent Plugins 1.0.0 für Codex und Hermes. Neu: Marktplatz für Codex unter `.agents/plugins/marketplace.json`. `.codex-plugin/` entfällt.
 
