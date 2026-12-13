@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Plugin in einen eigenen Ordner `plugins/voice-hormones/` verschoben (Skills jetzt unter `plugins/voice-hormones/skills/`). Ein Ordner für alle drei: `.claude-plugin/plugin.json` für Claude, `plugin.json` im Format Agent Plugins 1.0.0 für Codex und Hermes. Neu: Marktplatz für Codex unter `.agents/plugins/marketplace.json`. `.codex-plugin/` entfällt.
+
 ### Added
 - Skills `voice-hormones-profil` (Profil einrichten und konfigurieren) und `voice-hormones-anweisungen` (Hinweise, Lagen und Prompts schreiben); Plugin und Marktplatz für Claude Code (`.claude-plugin/`), Plugin-Manifest für Codex (`.codex-plugin/`), Anleitung für Claude Code, claude.ai, Codex und Hermes in `docs/SKILLS.md`, Skript `scripts/skill-pakete.sh` für Upload-Pakete.
 - Profil `recruiting_bs` (Entwurf): Recruiting auf Bosnisch, Übersetzung von `recruiting_de` mit gleichen Lagen, Werten und Regeln; Szenarien `benchmark/szenarien/recruiting_bs.json`.

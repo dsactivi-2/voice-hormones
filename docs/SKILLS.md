@@ -1,10 +1,25 @@
-# Skills und Plugins für Coding-Agenten
+# Plugin und Skills für Coding-Agenten
 
-Diese Skills sind für Coding-Agenten (Claude Code, Codex, Hermes) gedacht, die voice-hormones in andere Agenten einbauen. Den Voice-Agenten selbst braucht man dafür nicht.
+Dieses Plugin ist für Coding-Agenten (Claude Code, Claude Desktop, Codex, Hermes) gedacht, die voice-hormones in andere Agenten einbauen. Den Voice-Agenten selbst braucht man dafür nicht.
 
-Stand: 2026-12-13. Die Formate sind in der Doku der Anbieter nachgelesen, Quellen am Ende.
+Stand: 2026-12-13. Formate in der Doku der Anbieter nachgelesen, Quellen am Ende.
 
-## Die Skills
+## Aufbau
+
+Ein Plugin-Ordner für alle: `plugins/voice-hormones/`.
+
+| Datei | Für |
+| --- | --- |
+| `skills/<skill>/SKILL.md` | alle; die drei Skills liegen nur hier |
+| `.claude-plugin/plugin.json` | Claude Code, claude.ai, Claude Desktop |
+| `plugin.json` | Codex und Hermes; Format Agent Plugins 1.0.0, OpenAI-Angaben unter `extensions.com.openai` |
+
+Marktplätze im Repo-Wurzelordner:
+
+| Datei | Für |
+| --- | --- |
+| `.claude-plugin/marketplace.json` | Claude Code, Marktplatz `activi-voice-hormones` |
+| `.agents/plugins/marketplace.json` | Codex, Marktplatz `activi-voice-hormones` |
 
 | Skill | Wofür |
 | --- | --- |
@@ -12,68 +27,82 @@ Stand: 2026-12-13. Die Formate sind in der Doku der Anbieter nachgelesen, Quelle
 | `voice-hormones-profil` | Profil einrichten und konfigurieren: Rolle, Lagen, Werte, Charakter über Grundwerte, Sprache, `pruefen`, `simulieren`, Szenarien |
 | `voice-hormones-anweisungen` | Anweisungen schreiben: Lage-Hinweise, Beschreibung der Lagen, Prompt-Abschnitte, Grundprompt prüfen, Abschnitt für `AGENTS.md`/`CLAUDE.md` im Agenten-Repo |
 
-Alle drei liegen unter `skills/` im Format `SKILL.md` nach dem offenen Standard [agentskills.io](https://agentskills.io). Claude Code, Codex und Hermes lesen dieses Format ohne Umwandlung. Es gibt deshalb nur **eine** Quelle; die Pakete unten zeigen alle auf diesen Ordner.
+Das Repo ist privat. Jeder Weg unten braucht auf dem Rechner Zugriff auf GitHub (angemeldetes `gh`, Git-Zugangsdaten oder SSH-Schlüssel).
 
-## Claude Code (Plugin)
-
-Das Repo ist zugleich ein Plugin-Marktplatz (`.claude-plugin/marketplace.json`) mit dem Plugin `voice-hormones` im Wurzelordner (`.claude-plugin/plugin.json`).
+## Claude Code
 
 ```bash
 claude plugin marketplace add dsactivi-2/voice-hormones
 claude plugin install voice-hormones@activi-voice-hormones
 ```
 
-Das Repo ist privat. Claude Code holt es mit den Git-Zugangsdaten des Rechners; wer `git clone https://github.com/dsactivi-2/voice-hormones` ausführen kann, kann auch den Marktplatz hinzufügen. Die Skills heißen dann `/voice-hormones:voice-hormones-einbau` usw.
-
-Prüfen vor dem Veröffentlichen einer Änderung:
+Aktualisieren:
 
 ```bash
-claude plugin validate .
+claude plugin marketplace update activi-voice-hormones
+claude plugin update voice-hormones@activi-voice-hormones
 ```
 
-## claude.ai und Claude Desktop (Upload)
+Die Skills heißen dann `/voice-hormones:voice-hormones-einbau` usw.
+
+## claude.ai und Claude Desktop
 
 ```bash
 bash scripts/skill-pakete.sh
 ```
 
-Das Skript legt je Skill eine Datei `dist/<skill>.skill` an (ZIP mit dem Skill-Ordner). Hochladen unter Einstellungen → Skills, je nach Organisation nur erlaubt, wenn der Admin Uploads freigegeben hat.
+Das Skript legt `dist/voice-hormones.plugin` an, dazu je Skill `dist/<skill>.skill`. Das Plugin oder die einzelnen Skills unter Einstellungen hochladen, soweit die Organisation das erlaubt. Updates kommen hier nicht von selbst; nach einer neuen Version erneut hochladen.
 
 ## Codex
 
-Codex liest Skills aus `.agents/skills/` im Repository (vom Arbeitsordner bis zur Repo-Wurzel). Im Repo des Agenten, der voice-hormones bekommt:
+Laut OpenAI-Doku legt man den Marktplatz mit der Codex-CLI an und installiert das Plugin in der ChatGPT-Desktop-App:
 
 ```bash
-mkdir -p .agents/skills
-cp -R /Pfad/zu/voice-hormones/skills/voice-hormones-* .agents/skills/
+codex plugin marketplace add dsactivi-2/voice-hormones
 ```
 
-Danach Codex neu starten. Im Gespräch mit `$voice-hormones-einbau` aufrufen oder einfach die Aufgabe beschreiben.
+Danach die ChatGPT-Desktop-App neu starten; das Plugin erscheint im Plugin-Verzeichnis unter dem Marktplatz „activi voice-hormones“.
 
-Als Plugin: `.codex-plugin/plugin.json` beschreibt dieselben Skills für das Plugin-Format von Codex. Laut OpenAI-Doku wird ein Plugin über einen Marktplatz-Eintrag verteilt und in der ChatGPT-Desktop-App installiert und getestet. Dieser Weg ist **noch nicht getestet**; bis dahin ist die Kopie nach `.agents/skills/` der verlässliche Weg.
+Ohne Plugin geht es auch: die drei Skill-Ordner in `.agents/skills/` des Agenten-Repos kopieren.
 
 ## Hermes Agent (Nous Research)
 
-Hermes liest Skills aus `~/.hermes/skills/` und aus zusätzlichen Ordnern. Für ein privates Repo ist der einfachste Weg ein lokaler Klon als zusätzlicher Ordner in `~/.hermes/config.yaml`:
+Hermes lädt Plugins im Format Agent Plugins 1.0.0 und liest deren `skills/*/SKILL.md`. Installation des Unterordners aus dem Repo:
 
-```yaml
-skills:
-  external_dirs:
-    - ~/voice-hormones/skills
+```bash
+hermes plugins install dsactivi-2/voice-hormones/plugins/voice-hormones --no-enable
+hermes plugins enable voice-hormones
 ```
 
-Mit `git pull` im Klon sind die Skills aktuell. Alternativ die Ordner nach `~/.hermes/skills/` kopieren. Ob `hermes skills install dsactivi-2/voice-hormones/skills/voice-hormones-einbau` mit dem privaten Repo funktioniert, ist **nicht getestet**.
+Prüfen:
+
+```bash
+hermes plugins validate ~/voice-hormones/plugins/voice-hormones
+```
+
+Die Skills heißen in Hermes `voice-hormones:voice-hormones-einbau` usw. Für ein privates Repo nimmt Hermes `GITHUB_TOKEN` oder `GH_TOKEN`, sonst die Anmeldung von `gh`, sonst die Git-Zugangsdaten.
+
+Ohne Plugin geht es auch: in `~/.hermes/config.yaml` unter `skills.external_dirs` den Ordner `~/voice-hormones/plugins/voice-hormones/skills` eintragen.
+
+## Noch nicht getestet
+
+- Codex: Marktplatz anlegen und Installation in der ChatGPT-Desktop-App.
+- Hermes: `hermes plugins install` mit Unterordner aus dem privaten Repo und `hermes plugins validate`.
+- `category` ist `Productivity`, der einzige Wert, den die Codex-Doku als Beispiel nennt; eine vollständige Liste gibt sie nicht an.
+
+Geprüft ist `claude plugin validate .` (bestanden) und `tests/test_skills.py` (Format, Namen, Versionen, Pfade beider Marktplätze).
 
 ## Pflege
 
-- Skills nur unter `skills/` ändern, nie in einer Kopie.
-- Version in `.claude-plugin/plugin.json` und `.codex-plugin/plugin.json` mit der Paket-Version mitziehen.
-- `tests/test_skills.py` prüft ohne Netz: jeder Skill hat `name` und `description`, der Name passt zum Ordner, die Manifeste sind gültig.
+- Skills nur unter `plugins/voice-hormones/skills/` ändern.
+- Version gleich halten in `pyproject.toml`, `plugins/voice-hormones/plugin.json` und `plugins/voice-hormones/.claude-plugin/plugin.json`; der Test prüft das.
 
 ## Quellen
 
 Gelesen am 2026-12-13:
 
 - Claude Code, Marktplatz anlegen: <https://code.claude.com/docs/en/plugin-marketplaces>
-- Codex, Skills: <https://developers.openai.com/codex/skills> und Plugins bauen: <https://developers.openai.com/codex/plugins/build>
-- Hermes Agent, Skills: <https://hermesagent.com/docs/user-guide/features/skills>
+- Codex, Plugins bauen (Manifest, Marktplatz, `policy`, Quellen): <https://developers.openai.com/codex/plugins/build>
+- Hermes, Plugins (Installation, Unterordner, privates Repo, Aktivieren): <https://hermesagent.com/docs/user-guide/features/plugins>
+- Hermes, Plugin-Entwicklung (Agent Plugins 1.0.0, `validate`, `doctor`): <https://hermesagent.com/docs/developer-guide/plugins>
+- Hermes, Skills (`external_dirs`): <https://hermesagent.com/docs/user-guide/features/skills>
