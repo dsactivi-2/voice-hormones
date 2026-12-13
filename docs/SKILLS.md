@@ -2,6 +2,8 @@
 
 Dieses Plugin ist für Coding-Agenten (Claude Code, Claude Desktop, Codex, Hermes) gedacht, die voice-hormones in andere Agenten einbauen. Den Voice-Agenten selbst braucht man dafür nicht.
 
+Nicht verwechseln: Soll ein **Hermes-Agent selbst** eine Gesprächslage bekommen, ist das das Hermes-Plugin `integrations/hermes/voice-hormones-lage/` (`docs/EINBAU.md`, Abschnitt „Hermes-Agent“).
+
 Stand: 2026-12-13. Formate in der Doku der Anbieter nachgelesen, Quellen am Ende.
 
 ## Aufbau
@@ -86,7 +88,7 @@ Ohne Plugin geht es auch: in `~/.hermes/config.yaml` unter `skills.external_dirs
 
 ## Noch nicht getestet
 
-- Codex: Marktplatz anlegen und Installation in der ChatGPT-Desktop-App.
+- Codex: Anzeige in der ChatGPT- bzw. Codex-Desktop-App. Geprüft ist am 2026-12-13 die Installation mit Codex CLI 0.177.4: `voice-hormones` 0.2.0 aus dem Marktplatz `activi-voice-hormones` installiert und aktiviert, alle drei Skills geladen.
 - Hermes: `hermes plugins install` mit Unterordner aus dem privaten Repo und `hermes plugins validate`.
 - `category` ist `Productivity`, der einzige Wert, den die Codex-Doku als Beispiel nennt; eine vollständige Liste gibt sie nicht an.
 

@@ -1,0 +1,11 @@
+name: voice-hormones-lage
+version: 0.2.0
+description: Gesprächslage (voice-hormones) für Hermes-Agenten – Tool update_hormones und Lage-Hinweis je Turn
+author: Denis Selmanovic
+provides_tools:
+  - update_hormones
+provides_hooks:
+  - pre_llm_call
+requires_env:
+  - VOICE_HORMONES_ENABLED
+  - VOICE_HORMONES_PROFILE

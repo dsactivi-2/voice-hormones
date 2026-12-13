@@ -138,6 +138,49 @@ kit.bind(bot)
 
 Im Text erkennt das Modell die Lage nur aus den Worten; das ist etwas gröber als am Telefon.
 
+### Hermes-Agent (Nous Research)
+
+**Entwurf, in Hermes noch nicht getestet.** Gebaut nach der Hermes-Doku „Build a Hermes Plugin“ und „Event Hooks“ (gelesen am 2026-12-13).
+
+Für einen Hermes-Agenten (z. B. einen Telegram-Bot) gibt es das Hermes-Plugin `integrations/hermes/voice-hormones-lage/`. Den Code liefert `voice_hormones.hermes`; er braucht kein `livekit-agents`.
+
+So wirkt es:
+
+- Das Plugin meldet das Tool `update_hormones` an (`ctx.register_tool`). Das Modell meldet damit die Lage.
+- Wechselt das Profil, steht der Hinweis direkt im Tool-Ergebnis (`lage_hinweis`) und wirkt noch im selben Turn.
+- Der Hook `pre_llm_call` gibt in jedem Turn die Anleitung zum Melden und den gültigen Hinweis mit. Hermes hängt das flüchtig an die Nutzer-Nachricht an; der System-Prompt des Agenten bleibt unverändert.
+- Zustand je Gespräch über `conversation_id`. Der Grund wird nie gespeichert oder geloggt.
+
+Einrichten auf dem Rechner, auf dem Hermes läuft:
+
+```bash
+git clone https://github.com/dsactivi-2/voice-hormones ~/voice-hormones
+cd ~/voice-hormones && git checkout <tag>   # feste Version, z. B. die neueste vX.Y.Z mit Hermes-Plugin
+ln -s ~/voice-hormones/integrations/hermes/voice-hormones-lage ~/.hermes/plugins/voice-hormones-lage
+```
+
+In der Umgebung von Hermes setzen (Hermes fragt laut Doku bei `requires_env` danach):
+
+| Variable | Wert |
+| --- | --- |
+| `VOICE_HORMONES_ENABLED` | `true` schaltet ein; alles andere: aus, kein Tool, kein Hook |
+| `VOICE_HORMONES_PROFILE` | eingebautes Profil (z. B. `recruiting_bs`) oder Pfad zu einer eigenen TOML-Datei |
+| `VOICE_HORMONES_SRC` | nur nötig, wenn das Plugin nicht im Klon liegt: Pfad zu `<repo>/src` |
+
+```bash
+hermes plugins validate ~/.hermes/plugins/voice-hormones-lage
+hermes plugins enable voice-hormones-lage
+```
+
+Danach Hermes neu starten.
+
+Grenzen:
+
+- Hermes verwaltet keine Abhängigkeiten direkt aus Git, und das Repo ist privat. Deshalb lädt das Plugin das Paket aus dem lokalen Klon statt über `python_dependencies`.
+- `pre_llm_call` läuft einmal je Nutzer-Turn. Innerhalb eines Turns wirkt ein neuer Hinweis nur über das Tool-Ergebnis.
+- Der Zustand liegt im Speicher des Hermes-Prozesses (höchstens 500 Gespräche). Nach einem Neustart beginnt jedes Gespräch wieder bei `standard`.
+- Ob der Hook `pre_llm_call` die `conversation_id` mitgibt, sagt die Doku nicht sicher. Der Code nimmt sonst die `session_id` und ordnet sie über das Tool dem Gespräch zu.
+
 ### Charakter (Grundwerte)
 
 `install(..., baseline={"oxytocin": 0.55})` verschiebt Grundwerte für diesen Agenten. Dauerhaft im eigenen Profil eintragen. Wirkt wie eine Prompt-Änderung: vorher testen.

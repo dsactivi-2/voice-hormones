@@ -13,12 +13,16 @@ from .adapters import (
     TurnAdapter,
     gemini_adapter,
 )
-from .controller import HormoneController
 from .engine import HormoneState, Step, advance
-from .kit import HormoneKit, adapter_for, install, is_duplex
 from .profile import HormoneProfile, ProfileError, builtin_names
 from .prompt import backend_section, guide_tables, voice_section
 from .switch import enabled, env_enabled
+
+try:  # LiveKit-Teile; ohne livekit-agents (z. B. in Hermes) fehlen nur diese
+    from .controller import HormoneController
+    from .kit import HormoneKit, adapter_for, install, is_duplex
+except ImportError:  # pragma: no cover - nur ohne livekit-agents
+    pass
 
 __version__ = "0.2.0"
 

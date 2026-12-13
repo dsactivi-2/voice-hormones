@@ -40,8 +40,9 @@ backend_prompt = kit.backend_instructions(BACKEND_PROMPT)  # nur GPT-Live
 | Kette aus STT, LLM und TTS (auch Claude, GPT, Gemini Flash als LLM) | `InstructionsAdapter` | `update_instructions(grundprompt + hinweis)`, ersetzt |
 | Text- oder Chat-Agent mit LiveKit | `ChatContextAdapter` (von Hand) | hängt den Hinweis als System-Nachricht an den Verlauf |
 | Chatbot ohne LiveKit | `CallbackAdapter(fn)` (von Hand) | übergibt den Hinweis an eine eigene Funktion |
+| Hermes-Agent (Nous Research) | Hermes-Plugin `voice-hormones-lage` (Entwurf) | Tool `update_hormones`; Hinweis im Tool-Ergebnis und in jedem Turn über den Hook `pre_llm_call` |
 
-Quellen: LiveKit-Doku „OpenAI GPT-Live“ und „Gemini Live API“, gelesen am 2026-12-13. Einzelheiten: [`docs/ADAPTER.md`](docs/ADAPTER.md).
+Quellen: LiveKit-Doku „OpenAI GPT-Live“ und „Gemini Live API“ sowie Hermes-Doku „Plugins“ und „Event Hooks“, gelesen am 2026-12-13. Einzelheiten: [`docs/ADAPTER.md`](docs/ADAPTER.md).
 
 Ein Modell „Gemini 3.8 Flash“ gibt es in der LiveKit-Doku nicht; gemeint ist hier `gemini-3.8-live`. Ein Gemini-Flash-Textmodell als LLM in einer Kette läuft über den `InstructionsAdapter`.
 

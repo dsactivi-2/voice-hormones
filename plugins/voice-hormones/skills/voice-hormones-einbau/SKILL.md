@@ -95,6 +95,8 @@ agent = Agent(instructions=kit.voice_instructions(PROMPT), tools=[*TOOLS, *kit.t
 kit.bind(agent)
 ```
 
+**Hermes-Agent (Nous Research):** kein `install()`, sondern das Hermes-Plugin `integrations/hermes/voice-hormones-lage/` aus dem Paket-Repo; Einrichtung mit Klon, Symlink nach `~/.hermes/plugins/`, `VOICE_HORMONES_ENABLED` und `VOICE_HORMONES_PROFILE` laut `docs/EINBAU.md`, Abschnitt „Hermes-Agent“. Entwurf, in Hermes noch nicht getestet.
+
 **Text- oder Chat-Agent:** `install(..., model="text", adapter=ChatContextAdapter())` (LiveKit) oder `adapter=CallbackAdapter(fn)` (eigener Chatbot, `fn(bot, hinweis)` hängt eine System-Nachricht an).
 
 **Charakter:** `install(..., baseline={"oxytocin": 0.55})`; dauerhaft im eigenen Profil. Nur nach Freigabe und Vergleichstest.
