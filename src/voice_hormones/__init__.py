@@ -20,7 +20,7 @@ from .profile import HormoneProfile, ProfileError, builtin_names
 from .prompt import backend_section, guide_tables, voice_section
 from .switch import enabled, env_enabled
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "AutoAdapter",

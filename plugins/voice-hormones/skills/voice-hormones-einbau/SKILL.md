@@ -53,10 +53,10 @@ Andere Sprache (z. B. Bosnisch): Datei kopieren, alle Texte übersetzen, `langua
 ### 3. Paket eintragen
 
 ```bash
-uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.1.0"
+uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.2.0"
 ```
 
-Feste Version, nie `main`. Für den Deploy auf LiveKit Cloud das Wheel mitliefern (`uv build` im Paket-Repo, Datei nach `vendor/`, `uv add vendor/voice_hormones-0.1.0-py3-none-any.whl`), weil der Build das private Repo sonst nicht holen kann.
+Feste Version, nie `main`. Für den Deploy auf LiveKit Cloud das Wheel mitliefern (`uv build` im Paket-Repo, Datei nach `vendor/`, `uv add vendor/voice_hormones-0.2.0-py3-none-any.whl`), weil der Build das private Repo sonst nicht holen kann.
 
 ### 4. Schalter
 

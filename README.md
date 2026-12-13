@@ -15,7 +15,7 @@ Erkannt wird nur aus dem Gesagten, nicht aus der Stimme. Der Grund, den das Mode
 ## Einbau in drei Schritten
 
 ```bash
-uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.1.0"
+uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.2.0"
 ```
 
 ```python
