@@ -34,6 +34,7 @@ Eingebaute Profile:
 | --- | --- |
 | `stepsales_de` | Telesales, aus StepSales v2, getestet |
 | `recruiting_de` | Recruiting (Entwurf) |
+| `recruiting_bs` | Recruiting auf Bosnisch (Entwurf) |
 | `support_de` | Kundensupport (Entwurf) |
 | `projektmanagement_de` | Projektmanagement (Entwurf) |
 | `social_media_de` | Social-Media-Management (Entwurf) |

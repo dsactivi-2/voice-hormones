@@ -17,6 +17,7 @@ RAW = tomllib.loads((BUILTIN_DIR / "stepsales_de.toml").read_text(encoding="utf-
 def test_builtin_names() -> None:
     assert builtin_names() == [
         "projektmanagement_de",
+        "recruiting_bs",
         "recruiting_de",
         "social_media_de",
         "stepsales_de",

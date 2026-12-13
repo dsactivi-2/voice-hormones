@@ -19,7 +19,7 @@ Das Repo ist privat. Lokal reicht eine GitHub-Anmeldung (`gh auth login`). Für 
 
 ## 2. Profil wählen
 
-Eingebaute Profile: `stepsales_de` (Telesales), `recruiting_de`, `support_de`, `projektmanagement_de`, `social_media_de`.
+Eingebaute Profile: `stepsales_de` (Telesales), `recruiting_de`, `recruiting_bs` (Bosnisch), `support_de`, `projektmanagement_de`, `social_media_de`.
 
 ```bash
 uv run python -m voice_hormones liste

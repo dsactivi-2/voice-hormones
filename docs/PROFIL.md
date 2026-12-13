@@ -80,6 +80,7 @@ Jeder Hinweis beginnt mit `hint_prefix`. Der sagt, dass er alle früheren ersetz
 | --- | --- | --- | --- |
 | `stepsales_de` | `kaufsignal`, `einwand`, `skepsis` | `abschluss` | `waerme` |
 | `recruiting_de` | `zusage`, `unsicher`, `einwand` | `naechster_schritt` | `ermutigen` |
+| `recruiting_bs` | wie `recruiting_de`, Texte auf Bosnisch | `naechster_schritt` | `ermutigen` |
 | `support_de` | `problem_klar`, `geloest`, `frust` | `abschluss` | `geduld` |
 | `projektmanagement_de` | `entscheidung`, `blocker`, `ueberlastung`, `konflikt` | `festhalten` | `unterstuetzen` |
 | `social_media_de` | `freigabe`, `kritik`, `markenzweifel` | `freigabe_holen` | `waerme` |

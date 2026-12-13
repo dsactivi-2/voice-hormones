@@ -61,6 +61,7 @@ Dauerhaft gehört der Wert ins eigene Profil (`[hormones.oxytocin] baseline = 0.
 | --- | --- | --- |
 | `stepsales_de` | Telesales (Verkauf am Telefon) | aus StepSales v2, im Gespräch getestet |
 | `recruiting_de` | Recruiting: Bewerberinnen und Bewerber anrufen | Entwurf |
+| `recruiting_bs` | Recruiting auf Bosnisch (Übersetzung von `recruiting_de`) | Entwurf |
 | `support_de` | Kundensupport | Entwurf |
 | `projektmanagement_de` | Projektmanagement: Stand und Blocker mit dem Team | Entwurf |
 | `social_media_de` | Social-Media-Management: Inhalte und Freigaben | Entwurf |
