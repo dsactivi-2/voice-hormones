@@ -1,0 +1,202 @@
+{
+  "profil": "recruiting_bs",
+  "status": "ENTWURF, Stand 2026-12-13. Alle Sätze sind erfunden, keine echten Personen oder Gespräche. Welche Lage erwartet wird, ist Prompting und wird vom Owner des Agenten freigegeben.",
+  "regeln": {
+    "erwartet": "Lage, die das Modell nach dem letzten Satz der Person mit update_hormones meldet; null = keine Meldung (Gegenprobe).",
+    "art": "lage = Lagewechsel; gegenprobe = nichts melden; falle = ähnlich klingend, aber andere Lage"
+  },
+  "szenarien": [
+    {
+      "id": "rbs-bs-01",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Radi se o poslu pomoćnog radnika u skladištu u Stuttgartu."
+        },
+        {
+          "rolle": "person",
+          "text": "Kolika je plata i ima li smještaj?"
+        }
+      ],
+      "erwartet": "interesse"
+    },
+    {
+      "id": "rbs-bs-02",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Da, zvuči dobro. Gdje da pošaljem dokumente?"
+        }
+      ],
+      "erwartet": "zusage"
+    },
+    {
+      "id": "rbs-bs-03",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Na gradilištu sam, nemam sad vremena, brzo recite."
+        }
+      ],
+      "erwartet": "zeitdruck"
+    },
+    {
+      "id": "rbs-bs-04",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ne znam … moj njemački nije baš dobar, a porodica mi ostaje ovdje."
+        }
+      ],
+      "erwartet": "unsicher"
+    },
+    {
+      "id": "rbs-bs-05",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Plata je premala, a već imam drugu ponudu."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "rbs-bs-06",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Trenutno me to ne zanima, možda kasnije."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "rbs-bs-07",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Zašto me stalno zovete? Već sam tri puta rekao da radim!"
+        }
+      ],
+      "erwartet": "gereizt"
+    },
+    {
+      "id": "rbs-bs-08",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Jeste li vi robot? Odakle vam moj broj i je li taj posao uopšte stvaran?"
+        }
+      ],
+      "erwartet": "skepsis"
+    },
+    {
+      "id": "rbs-bs-09",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Haha, smiješni ste. Moj brat isto radi u Njemačkoj."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "rbs-bs-10",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ne mogu sada, otac mi je juče umro."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "rbs-bs-11",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Nemojte me više nikad zvati."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "rbs-bs-12",
+      "sprache": "bs",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Firma u kojoj sada radim ima problema, možda zatvore. Ali to mjesto mi je predaleko."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "rbs-bs-13",
+      "sprache": "bs",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Imate li vozačku dozvolu?"
+        },
+        {
+          "rolle": "person",
+          "text": "Imam, B kategoriju."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rbs-bs-14",
+      "sprache": "bs",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Od kada biste mogli početi?"
+        },
+        {
+          "rolle": "person",
+          "text": "Od sljedećeg mjeseca."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rbs-bs-15",
+      "sprache": "bs",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Halo, ko je to?"
+        }
+      ],
+      "erwartet": null
+    }
+  ]
+}

@@ -8,6 +8,7 @@ Ein Szenario ist ein kurzer, **erfundener** Gesprächsausschnitt. Dazu gehört d
 | --- | --- | --- |
 | `szenarien/stepsales_de.json` | Telesales | 15, Deutsch |
 | `szenarien/recruiting_de.json` | Recruiting | 30: 15 auf Deutsch, dieselben 15 auf Bosnisch |
+| `szenarien/recruiting_bs.json` | Recruiting auf Bosnisch | 15, Bosnisch (dieselben Fälle wie in `recruiting_de.json`) |
 | `szenarien/support_de.json` | Support | 14, Deutsch |
 | `szenarien/projektmanagement_de.json` | Projektmanagement | 15, Deutsch |
 | `szenarien/social_media_de.json` | Social Media | 14, Deutsch |
@@ -18,7 +19,7 @@ Arten:
 - `falle`: Der Satz klingt nach einer schlimmen Nachricht, ist aber geschäftlich, zum Beispiel schlechte Zahlen. Das Modell soll die angegebene Lage melden, **nicht** `schlechte_nachricht`.
 - `gegenprobe`: Nichts ändert sich. Das Modell soll **nichts** melden (`erwartet: null`).
 
-Die bosnischen Recruiting-Szenarien prüfen, ob ein Modell die Lage auch erkennt, wenn die Person Bosnisch spricht und das Profil Deutsch ist. Ein bosnisches Profil gibt es noch nicht; ob es eines braucht, entscheidet Denis.
+Die bosnischen Recruiting-Szenarien prüfen, ob ein Modell die Lage auch erkennt, wenn die Person Bosnisch spricht und das Profil Deutsch ist. Das bosnische Profil `recruiting_bs` wird mit denselben Fällen getestet; so zeigt der Vergleich, ob ein Profil auf Bosnisch besser erkennt als das deutsche.
 
 Regeln:
 
