@@ -1,20 +1,20 @@
 # Einbau in einen Agenten
 
-Stand: 2026-12-13, voice-hormones 0.2.0, getestet mit `livekit-agents` 1.8.13 (StepSales) und 1.9.2 (dieses Repo).
+Stand: 2026-12-14, voice-hormones 0.3.0, getestet mit `livekit-agents` 1.8.13 (StepSales) und 1.9.2 (dieses Repo).
 
 Der Einbau besteht aus sechs Schritten. Für einen Agenten mit GPT-Live sind es etwa 15 Zeilen Code. Bei allem anderen gilt: Das Modul ist standardmäßig aus, und ausgeschaltet ändert es nichts.
 
 ## 1. Paket installieren
 
 ```bash
-uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.2.0"
+uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.3.0"
 ```
 
-Immer eine feste Version (`@v0.2.0`) angeben, nie `main`. Ein Update ist dann eine bewusste Änderung in `pyproject.toml`.
+Immer eine feste Version (`@v0.3.0`) angeben, nie `main`. Ein Update ist dann eine bewusste Änderung in `pyproject.toml`.
 
 Das Repo ist privat. Lokal reicht eine GitHub-Anmeldung (`gh auth login`). Für den Deploy auf LiveKit Cloud muss der Build das Paket holen können. Zwei Wege:
 
-- **Wheel mitliefern (empfohlen):** im Repo von voice-hormones `uv build` ausführen, die Datei `dist/voice_hormones-0.2.0-py3-none-any.whl` in den Agenten legen (z. B. `vendor/`) und mit `uv add vendor/voice_hormones-0.2.0-py3-none-any.whl` eintragen. Kein Zugriff auf GitHub im Build nötig.
+- **Wheel mitliefern (empfohlen):** im Repo von voice-hormones `uv build` ausführen, die Datei `dist/voice_hormones-0.3.0-py3-none-any.whl` in den Agenten legen (z. B. `vendor/`) und mit `uv add vendor/voice_hormones-0.3.0-py3-none-any.whl` eintragen. Kein Zugriff auf GitHub im Build nötig.
 - **Git mit Token:** nur, wenn der Build einen Zugang zu privaten Repos hat. Nicht geprüft.
 
 ## 2. Profil wählen
@@ -139,6 +139,8 @@ kit.bind(bot)
 Im Text erkennt das Modell die Lage nur aus den Worten; das ist etwas gröber als am Telefon.
 
 ### Hermes-Agent (Nous Research)
+
+Ausführlicher Guide mit Logik und Anpassen an eine gewünschte Persönlichkeit: Skill `voice-hormones-hermes`, Datei `plugins/voice-hormones/skills/voice-hormones-hermes/references/guide.md`.
 
 **Entwurf, in Hermes noch nicht getestet.** Gebaut nach der Hermes-Doku „Build a Hermes Plugin“ und „Event Hooks“ (gelesen am 2026-12-13).
 

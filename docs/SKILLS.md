@@ -12,7 +12,7 @@ Ein Plugin-Ordner für alle: `plugins/voice-hormones/`.
 
 | Datei | Für |
 | --- | --- |
-| `skills/<skill>/SKILL.md` | alle; die drei Skills liegen nur hier |
+| `skills/<skill>/SKILL.md` | alle; die vier Skills liegen nur hier |
 | `.claude-plugin/plugin.json` | Claude Code, claude.ai, Claude Desktop |
 | `plugin.json` | Codex und Hermes; Format Agent Plugins 1.0.0, OpenAI-Angaben unter `extensions.com.openai` |
 
@@ -28,6 +28,7 @@ Marktplätze im Repo-Wurzelordner:
 | `voice-hormones-einbau` | Paket in einen LiveKit-Voice- oder Chat-Agenten einbauen: Modell und Adapter, Schalter, Prompts, Tools, Tags, Tests, Deploy-Weg |
 | `voice-hormones-profil` | Profil einrichten und konfigurieren: Rolle, Lagen, Werte, Charakter über Grundwerte, Sprache, `pruefen`, `simulieren`, Szenarien |
 | `voice-hormones-anweisungen` | Anweisungen schreiben: Lage-Hinweise, Beschreibung der Lagen, Prompt-Abschnitte, Grundprompt prüfen, Abschnitt für `AGENTS.md`/`CLAUDE.md` im Agenten-Repo |
+| `voice-hormones-hermes` | Hermes-Agenten eine Gesprächslage geben und sie an eine gewünschte Persönlichkeit anpassen (Support, Sales, Kundensupport …): Logik, Wunsch → Änderung, Chat statt Telefon, Einbau des Hermes-Plugins. Ausführlicher Guide: `skills/voice-hormones-hermes/references/guide.md` |
 
 Das Repo ist privat. Jeder Weg unten braucht auf dem Rechner Zugriff auf GitHub (angemeldetes `gh`, Git-Zugangsdaten oder SSH-Schlüssel).
 
@@ -65,7 +66,7 @@ codex plugin marketplace add dsactivi-2/voice-hormones
 
 Danach die ChatGPT-Desktop-App neu starten; das Plugin erscheint im Plugin-Verzeichnis unter dem Marktplatz „activi voice-hormones“.
 
-Ohne Plugin geht es auch: die drei Skill-Ordner in `.agents/skills/` des Agenten-Repos kopieren.
+Ohne Plugin geht es auch: die vier Skill-Ordner in `.agents/skills/` des Agenten-Repos kopieren.
 
 ## Hermes Agent (Nous Research)
 

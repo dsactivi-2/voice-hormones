@@ -53,10 +53,10 @@ Andere Sprache (z. B. Bosnisch): Datei kopieren, alle Texte übersetzen, `langua
 ### 3. Paket eintragen
 
 ```bash
-uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.2.0"
+uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.3.0"
 ```
 
-Feste Version, nie `main`. Für den Deploy auf LiveKit Cloud das Wheel mitliefern (`uv build` im Paket-Repo, Datei nach `vendor/`, `uv add vendor/voice_hormones-0.2.0-py3-none-any.whl`), weil der Build das private Repo sonst nicht holen kann.
+Feste Version, nie `main`. Für den Deploy auf LiveKit Cloud das Wheel mitliefern (`uv build` im Paket-Repo, Datei nach `vendor/`, `uv add vendor/voice_hormones-0.3.0-py3-none-any.whl`), weil der Build das private Repo sonst nicht holen kann.
 
 ### 4. Schalter
 
@@ -95,7 +95,7 @@ agent = Agent(instructions=kit.voice_instructions(PROMPT), tools=[*TOOLS, *kit.t
 kit.bind(agent)
 ```
 
-**Hermes-Agent (Nous Research):** kein `install()`, sondern das Hermes-Plugin `integrations/hermes/voice-hormones-lage/` aus dem Paket-Repo; Einrichtung mit Klon, Symlink nach `~/.hermes/plugins/`, `VOICE_HORMONES_ENABLED` und `VOICE_HORMONES_PROFILE` laut `docs/EINBAU.md`, Abschnitt „Hermes-Agent“. Entwurf, in Hermes noch nicht getestet.
+**Hermes-Agent (Nous Research):** kein `install()`, sondern das Hermes-Plugin `integrations/hermes/voice-hormones-lage/` aus dem Paket-Repo; Einrichtung mit Klon, Symlink nach `~/.hermes/plugins/`, `VOICE_HORMONES_ENABLED` und `VOICE_HORMONES_PROFILE` laut `docs/EINBAU.md`, Abschnitt „Hermes-Agent“. Entwurf, in Hermes noch nicht getestet. Für Einbau und Anpassen an eine Persönlichkeit den Skill `voice-hormones-hermes` nutzen.
 
 **Text- oder Chat-Agent:** `install(..., model="text", adapter=ChatContextAdapter())` (LiveKit) oder `adapter=CallbackAdapter(fn)` (eigener Chatbot, `fn(bot, hinweis)` hängt eine System-Nachricht an).
 

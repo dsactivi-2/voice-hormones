@@ -1,10 +1,10 @@
 {
   "name": "voice-hormones",
-  "version": "0.2.0",
-  "description": "Skills für Coding-Agenten: voice-hormones (Gesprächslage) in LiveKit-Voice- und Chat-Agenten einbauen, Profil einrichten und konfigurieren, Anweisungen schreiben.",
+  "version": "0.3.0",
+  "description": "Skills für Coding-Agenten: voice-hormones (Gesprächslage) in LiveKit-Voice- und Chat-Agenten sowie in Hermes-Agenten einbauen, Profil einrichten und konfigurieren, Anweisungen schreiben.",
   "author": {
     "name": "Denis Selmanovic"
   },
   "repository": "https://github.com/dsactivi-2/voice-hormones",
-  "keywords": ["livekit", "voice-agent", "voice-hormones", "gespraechslage"]
+  "keywords": ["livekit", "voice-agent", "voice-hormones", "gespraechslage", "hermes"]
 }
