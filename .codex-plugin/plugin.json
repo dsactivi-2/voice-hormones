@@ -1,0 +1,6 @@
+{
+  "name": "voice-hormones",
+  "version": "0.1.0",
+  "description": "Skills für Coding-Agenten: voice-hormones (Gesprächslage) in LiveKit-Voice- und Chat-Agenten einbauen, Profil einrichten und konfigurieren, Anweisungen schreiben.",
+  "skills": "./skills/"
+}

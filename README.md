@@ -80,6 +80,13 @@ uv run python -m voice_hormones tabellen hormones.toml
 
 ## Für Claude und andere Coding-Agents
 
+Drei Skills für Claude Code, Codex und Hermes: Einbau, Profil und Anweisungen. Installation je Agent: [`docs/SKILLS.md`](docs/SKILLS.md). Für Claude Code:
+
+```bash
+claude plugin marketplace add dsactivi-2/voice-hormones
+claude plugin install voice-hormones@activi-voice-hormones
+```
+
 Der Skill [`skills/voice-hormones-einbau`](skills/voice-hormones-einbau/SKILL.md) führt Schritt für Schritt durch den Einbau in einen anderen Agenten, auch in einer neuen Sitzung oder einem anderen Konto. Arbeitsregeln für dieses Repo: [`AGENTS.md`](AGENTS.md).
 
 ## Grenzen

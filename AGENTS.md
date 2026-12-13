@@ -23,7 +23,9 @@ src/voice_hormones/
   profiles/*.toml eingebaute Profile
 tests/            ohne Netz; golden_stepsales.json = Verläufe aus StepSales v2
 docs/             EINBAU.md, PROFIL.md, ADAPTER.md
-skills/           Skill für Claude zum Einbau in andere Agenten
+skills/           Skills für Coding-Agenten: Einbau, Profil, Anweisungen (docs/SKILLS.md)
+.claude-plugin/   Plugin und Marktplatz für Claude Code
+.codex-plugin/    Plugin-Manifest für Codex
 ```
 
 ## Regeln
