@@ -27,7 +27,7 @@ docs/             EINBAU.md, PROFIL.md, ADAPTER.md, MODELLE.md (Modell-Recherche
 benchmark/        erfundene Test-Szenarien je Profil (Entwurf)
 integrations/hermes/voice-hormones-lage/  Hermes-Plugin, das Hermes-Agenten eine Gesprächslage gibt
 scripts/          skill-pakete.sh: Upload-Pakete für claude.ai (.plugin, .skill)
-plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Einbau, Profil, Anweisungen (docs/SKILLS.md)
+plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Einbau, Profil, Anweisungen, Hermes (docs/SKILLS.md)
 .claude-plugin/   Marktplatz für Claude Code
 .agents/plugins/  Marktplatz für Codex
 ```

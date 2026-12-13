@@ -2,7 +2,10 @@
 
 ## [Unreleased]
 
+## [0.3.0] – 2026-12-14
+
 ### Added
+- Skill `voice-hormones-hermes` mit Guide `references/guide.md`: Logik der Gesprächslage, Einbau in Hermes-Agenten, Anpassen an eine gewünschte Persönlichkeit (Wunsch → Grundwerte, Lagen, Regeln, Hinweise), Umstellen auf Chat, Prüfen und Simulieren. Plugin `voice-hormones` hat damit vier Skills.
 - Hermes-Agenten (Nous Research): Modul `voice_hormones.hermes` und Hermes-Plugin `integrations/hermes/voice-hormones-lage/` (Entwurf). Tool `update_hormones` über `ctx.register_tool`, Hinweis im Tool-Ergebnis und je Turn über den Hook `pre_llm_call`, Zustand je `conversation_id`, an und aus über `VOICE_HORMONES_ENABLED`. Doku in `docs/EINBAU.md`, `docs/ADAPTER.md`, README, Skill `voice-hormones-einbau`; Tests `tests/test_hermes.py`.
 
 ### Changed

@@ -29,6 +29,7 @@ def test_expected_skills() -> None:
     assert [p.name for p in SKILLS] == [
         "voice-hormones-anweisungen",
         "voice-hormones-einbau",
+        "voice-hormones-hermes",
         "voice-hormones-profil",
     ]
 
