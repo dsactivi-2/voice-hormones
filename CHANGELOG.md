@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- CI: Workflow `Security` mit Secret-Scan (gitleaks) und Prüfung der Abhängigkeiten aus `uv.lock` (pip-audit), wie in StepSales v2; läuft bei PR, Push auf `main`, montags und von Hand.
+
 ## [0.1.0] – 2026-12-13
 
 ### Added
