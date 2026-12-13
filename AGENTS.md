@@ -19,11 +19,13 @@ src/voice_hormones/
   kit.py          install(): Einbau in einem Schritt, Adapter aus der Modell-ID
   prompt.py       Prompt-Abschnitte und Tabellen aus dem Profil
   switch.py       Schalter (nur Boolean true schaltet ein)
+  hermes.py       Einbau in Hermes-Agenten: Tool und Hook pre_llm_call, ohne LiveKit
   __main__.py     Kommandozeile: liste, neu, pruefen, tabellen, simulieren
   profiles/*.toml eingebaute Profile
 tests/            ohne Netz; golden_stepsales.json = Verläufe aus StepSales v2
 docs/             EINBAU.md, PROFIL.md, ADAPTER.md, MODELLE.md (Modell-Recherche), SKILLS.md (Plugin je Coding-Agent)
 benchmark/        erfundene Test-Szenarien je Profil (Entwurf)
+integrations/hermes/voice-hormones-lage/  Hermes-Plugin, das Hermes-Agenten eine Gesprächslage gibt
 scripts/          skill-pakete.sh: Upload-Pakete für claude.ai (.plugin, .skill)
 plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Einbau, Profil, Anweisungen (docs/SKILLS.md)
 .claude-plugin/   Marktplatz für Claude Code

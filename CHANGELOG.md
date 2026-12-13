@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- Hermes-Agenten (Nous Research): Modul `voice_hormones.hermes` und Hermes-Plugin `integrations/hermes/voice-hormones-lage/` (Entwurf). Tool `update_hormones` über `ctx.register_tool`, Hinweis im Tool-Ergebnis und je Turn über den Hook `pre_llm_call`, Zustand je `conversation_id`, an und aus über `VOICE_HORMONES_ENABLED`. Doku in `docs/EINBAU.md`, `docs/ADAPTER.md`, README, Skill `voice-hormones-einbau`; Tests `tests/test_hermes.py`.
+
+### Changed
+- Die LiveKit-Teile (`HormoneController`, `install`, `HormoneKit`) werden nur geladen, wenn `livekit-agents` installiert ist; `voice_hormones.hermes` läuft ohne.
+
 ## [0.2.0] – 2026-12-13
 
 ### Changed
