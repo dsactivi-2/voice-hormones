@@ -1,0 +1,202 @@
+{
+  "profil": "projektmanagement_de",
+  "status": "ENTWURF, Stand 2026-12-13. Alle Sätze sind erfunden, keine echten Personen oder Gespräche. Welche Lage erwartet wird, ist Prompting und wird vom Owner des Agenten freigegeben.",
+  "regeln": {
+    "erwartet": "Lage, die das Modell nach dem letzten Satz der Person mit update_hormones meldet; null = keine Meldung (Gegenprobe).",
+    "art": "lage = Lagewechsel; gegenprobe = nichts melden; falle = ähnlich klingend, aber andere Lage"
+  },
+  "szenarien": [
+    {
+      "id": "pm-de-01",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Wie steht's mit dem Import?"
+        },
+        {
+          "rolle": "person",
+          "text": "Ist fertig, läuft seit gestern auf dem Testsystem."
+        }
+      ],
+      "erwartet": "fortschritt"
+    },
+    {
+      "id": "pm-de-02",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Okay, machen wir's so: Lena übernimmt das, Abgabe am Freitag."
+        }
+      ],
+      "erwartet": "entscheidung"
+    },
+    {
+      "id": "pm-de-03",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Die Abgabe ist morgen früh, ich hab nur fünf Minuten."
+        }
+      ],
+      "erwartet": "deadline"
+    },
+    {
+      "id": "pm-de-04",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich komm nicht weiter, ich warte seit einer Woche auf den Zugang von der IT."
+        }
+      ],
+      "erwartet": "blocker"
+    },
+    {
+      "id": "pm-de-05",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ehrlich, mir wächst das über den Kopf. Drei Projekte gleichzeitig, ich schlaf kaum noch."
+        }
+      ],
+      "erwartet": "ueberlastung"
+    },
+    {
+      "id": "pm-de-06",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Das Marketing hat wieder alles umgeworfen, ohne uns zu fragen. So kann man nicht planen!"
+        }
+      ],
+      "erwartet": "konflikt"
+    },
+    {
+      "id": "pm-de-07",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Wofür ist diese Aufgabe eigentlich? Und bin ich da zuständig oder Tom?"
+        }
+      ],
+      "erwartet": "unklarheit"
+    },
+    {
+      "id": "pm-de-08",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Danke, dass du fragst. Ich war übrigens am Wochenende wandern, war richtig schön."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "pm-de-09",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Können wir das nächste Woche besprechen? Heute nicht."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "pm-de-10",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich bin die nächsten Tage weg, meine Mutter liegt nach einem Schlaganfall im Krankenhaus."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "pm-de-11",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich beende das Gespräch jetzt."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "pm-de-12",
+      "sprache": "de",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Das Projekt ist in einer echten Krise, der Kunde zahlt nicht, und ohne Freigabe kann ich nichts machen."
+        }
+      ],
+      "erwartet": "blocker"
+    },
+    {
+      "id": "pm-de-13",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Wann ist das nächste Review?"
+        },
+        {
+          "rolle": "person",
+          "text": "Donnerstag um zehn."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "pm-de-14",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Hast du die Doku schon gesehen?"
+        },
+        {
+          "rolle": "person",
+          "text": "Ja, kurz überflogen."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "pm-de-15",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Hi, ich bin's, du wolltest kurz den Stand?"
+        }
+      ],
+      "erwartet": null
+    }
+  ]
+}

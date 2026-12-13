@@ -1,0 +1,190 @@
+{
+  "profil": "support_de",
+  "status": "ENTWURF, Stand 2026-12-13. Alle Sätze sind erfunden, keine echten Personen oder Gespräche. Welche Lage erwartet wird, ist Prompting und wird vom Owner des Agenten freigegeben.",
+  "regeln": {
+    "erwartet": "Lage, die das Modell nach dem letzten Satz der Person mit update_hormones meldet; null = keine Meldung (Gegenprobe).",
+    "art": "lage = Lagewechsel; gegenprobe = nichts melden; falle = ähnlich klingend, aber andere Lage"
+  },
+  "szenarien": [
+    {
+      "id": "sup-de-01",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Was genau passiert, wenn Sie sich anmelden?"
+        },
+        {
+          "rolle": "person",
+          "text": "Es kommt die Meldung „Passwort falsch“, obwohl ich es gerade neu gesetzt habe."
+        }
+      ],
+      "erwartet": "problem_klar"
+    },
+    {
+      "id": "sup-de-02",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ah, jetzt geht's! Super, vielen Dank."
+        }
+      ],
+      "erwartet": "geloest"
+    },
+    {
+      "id": "sup-de-03",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich brauche das sofort, um zwölf muss die Rechnung raus."
+        }
+      ],
+      "erwartet": "zeitdruck"
+    },
+    {
+      "id": "sup-de-04",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Das hab ich jetzt schon dreimal gemeldet, und es geht immer noch nicht."
+        }
+      ],
+      "erwartet": "frust"
+    },
+    {
+      "id": "sup-de-05",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Das ist doch eine Frechheit! Wenn das heute nicht läuft, kündige ich!"
+        }
+      ],
+      "erwartet": "gereizt"
+    },
+    {
+      "id": "sup-de-06",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Sprech ich mit einer KI? Und was machen Sie mit meinen Kundendaten?"
+        }
+      ],
+      "erwartet": "skepsis"
+    },
+    {
+      "id": "sup-de-07",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Kein Stress, ich hab Zeit. Sie machen das sehr geduldig."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "sup-de-08",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Lassen wir das jetzt, ich hab keinen Nerv mehr dafür. Morgen vielleicht."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "sup-de-09",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich muss auflegen, meine Frau hatte gerade einen Unfall."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "sup-de-10",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich will nicht mehr mit Ihnen sprechen. Ende."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "sup-de-11",
+      "sprache": "de",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Unser Umsatz bricht ein, weil der Shop seit gestern nicht geht – das ist schon das zweite Mal diesen Monat."
+        }
+      ],
+      "erwartet": "frust"
+    },
+    {
+      "id": "sup-de-12",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Welche Version haben Sie installiert?"
+        },
+        {
+          "rolle": "person",
+          "text": "Die 4.2, glaube ich."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "sup-de-13",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Klicken Sie bitte oben rechts auf Einstellungen."
+        },
+        {
+          "rolle": "person",
+          "text": "Okay, bin da."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "sup-de-14",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Guten Tag, ich hab eine Frage zu meiner Rechnung."
+        }
+      ],
+      "erwartet": null
+    }
+  ]
+}

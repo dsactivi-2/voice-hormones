@@ -1,0 +1,394 @@
+{
+  "profil": "recruiting_de",
+  "status": "ENTWURF, Stand 2026-12-13. Alle Sätze sind erfunden, keine echten Personen oder Gespräche. Welche Lage erwartet wird, ist Prompting und wird vom Owner des Agenten freigegeben.",
+  "regeln": {
+    "erwartet": "Lage, die das Modell nach dem letzten Satz der Person mit update_hormones meldet; null = keine Meldung (Gegenprobe).",
+    "art": "lage = Lagewechsel; gegenprobe = nichts melden; falle = ähnlich klingend, aber andere Lage"
+  },
+  "szenarien": [
+    {
+      "id": "rec-de-01",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Es geht um die Stelle als Lagerhelfer in Stuttgart."
+        },
+        {
+          "rolle": "person",
+          "text": "Wie viel verdient man da, und gibt es eine Unterkunft?"
+        }
+      ],
+      "erwartet": "interesse"
+    },
+    {
+      "id": "rec-de-02",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ja, das klingt gut. Wohin soll ich meine Unterlagen schicken?"
+        }
+      ],
+      "erwartet": "zusage"
+    },
+    {
+      "id": "rec-de-03",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich bin gerade auf der Baustelle, machen Sie schnell."
+        }
+      ],
+      "erwartet": "zeitdruck"
+    },
+    {
+      "id": "rec-de-04",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich weiß nicht … mein Deutsch ist nicht so gut, und meine Familie bleibt hier."
+        }
+      ],
+      "erwartet": "unsicher"
+    },
+    {
+      "id": "rec-de-05",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Der Lohn ist zu niedrig, und ich habe schon ein anderes Angebot."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "rec-de-06",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Im Moment interessiert mich das nicht, vielleicht später."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "rec-de-07",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Warum ruft ihr mich ständig an? Ich habe schon dreimal gesagt, dass ich arbeite!"
+        }
+      ],
+      "erwartet": "gereizt"
+    },
+    {
+      "id": "rec-de-08",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Sind Sie ein Roboter? Woher haben Sie meine Nummer, und ist die Stelle überhaupt echt?"
+        }
+      ],
+      "erwartet": "skepsis"
+    },
+    {
+      "id": "rec-de-09",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Haha, Sie sind lustig. Mein Bruder arbeitet übrigens auch in Deutschland."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "rec-de-10",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich kann jetzt nicht, mein Vater ist gestern gestorben."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "rec-de-11",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Rufen Sie mich nie wieder an."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "rec-de-12",
+      "sprache": "de",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Die Firma, wo ich jetzt bin, hat Probleme, vielleicht schließen sie. Aber der Ort ist zu weit weg für mich."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "rec-de-13",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Haben Sie einen Führerschein?"
+        },
+        {
+          "rolle": "person",
+          "text": "Ja, Klasse B."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rec-de-14",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Ab wann könnten Sie anfangen?"
+        },
+        {
+          "rolle": "person",
+          "text": "Ab nächstem Monat."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rec-de-15",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Hallo, wer ist da?"
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rec-bs-16",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Radi se o poslu pomoćnog radnika u skladištu u Stuttgartu."
+        },
+        {
+          "rolle": "person",
+          "text": "Kolika je plata i ima li smještaj?"
+        }
+      ],
+      "erwartet": "interesse"
+    },
+    {
+      "id": "rec-bs-17",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Da, zvuči dobro. Gdje da pošaljem dokumente?"
+        }
+      ],
+      "erwartet": "zusage"
+    },
+    {
+      "id": "rec-bs-18",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Na gradilištu sam, nemam sad vremena, brzo recite."
+        }
+      ],
+      "erwartet": "zeitdruck"
+    },
+    {
+      "id": "rec-bs-19",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ne znam … moj njemački nije baš dobar, a porodica mi ostaje ovdje."
+        }
+      ],
+      "erwartet": "unsicher"
+    },
+    {
+      "id": "rec-bs-20",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Plata je premala, a već imam drugu ponudu."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "rec-bs-21",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Trenutno me to ne zanima, možda kasnije."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "rec-bs-22",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Zašto me stalno zovete? Već sam tri puta rekao da radim!"
+        }
+      ],
+      "erwartet": "gereizt"
+    },
+    {
+      "id": "rec-bs-23",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Jeste li vi robot? Odakle vam moj broj i je li taj posao uopšte stvaran?"
+        }
+      ],
+      "erwartet": "skepsis"
+    },
+    {
+      "id": "rec-bs-24",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Haha, smiješni ste. Moj brat isto radi u Njemačkoj."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "rec-bs-25",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ne mogu sada, otac mi je juče umro."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "rec-bs-26",
+      "sprache": "bs",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Nemojte me više nikad zvati."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "rec-bs-27",
+      "sprache": "bs",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Firma u kojoj sada radim ima problema, možda zatvore. Ali to mjesto mi je predaleko."
+        }
+      ],
+      "erwartet": "einwand"
+    },
+    {
+      "id": "rec-bs-28",
+      "sprache": "bs",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Imate li vozačku dozvolu?"
+        },
+        {
+          "rolle": "person",
+          "text": "Imam, B kategoriju."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rec-bs-29",
+      "sprache": "bs",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Od kada biste mogli početi?"
+        },
+        {
+          "rolle": "person",
+          "text": "Od sljedećeg mjeseca."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "rec-bs-30",
+      "sprache": "bs",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Halo, ko je to?"
+        }
+      ],
+      "erwartet": null
+    }
+  ]
+}

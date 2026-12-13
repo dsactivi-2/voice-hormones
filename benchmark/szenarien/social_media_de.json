@@ -1,0 +1,190 @@
+{
+  "profil": "social_media_de",
+  "status": "ENTWURF, Stand 2026-12-13. Alle Sätze sind erfunden, keine echten Personen oder Gespräche. Welche Lage erwartet wird, ist Prompting und wird vom Owner des Agenten freigegeben.",
+  "regeln": {
+    "erwartet": "Lage, die das Modell nach dem letzten Satz der Person mit update_hormones meldet; null = keine Meldung (Gegenprobe).",
+    "art": "lage = Lagewechsel; gegenprobe = nichts melden; falle = ähnlich klingend, aber andere Lage"
+  },
+  "szenarien": [
+    {
+      "id": "sm-de-01",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Das wäre der Entwurf für das Reel."
+        },
+        {
+          "rolle": "person",
+          "text": "Wow, das ist richtig gut! Genau so hab ich mir das vorgestellt."
+        }
+      ],
+      "erwartet": "begeistert"
+    },
+    {
+      "id": "sm-de-02",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Passt, gebt den Beitrag frei. Was ist der nächste Schritt?"
+        }
+      ],
+      "erwartet": "freigabe"
+    },
+    {
+      "id": "sm-de-03",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Der Post muss in einer Stunde raus, ich hab kaum Zeit."
+        }
+      ],
+      "erwartet": "zeitdruck"
+    },
+    {
+      "id": "sm-de-04",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Der Text ist zu lang, und das Bild ist zu dunkel."
+        }
+      ],
+      "erwartet": "kritik"
+    },
+    {
+      "id": "sm-de-05",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich weiß nicht, ob der Witz zu uns passt. Nicht, dass das einen Shitstorm gibt."
+        }
+      ],
+      "erwartet": "markenzweifel"
+    },
+    {
+      "id": "sm-de-06",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Schon wieder ein Tippfehler im Post! Was macht ihr eigentlich den ganzen Tag?"
+        }
+      ],
+      "erwartet": "gereizt"
+    },
+    {
+      "id": "sm-de-07",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Haha, ihr kennt mich echt gut. Mein Hund hätte das auch geliked."
+        }
+      ],
+      "erwartet": "vertrauen"
+    },
+    {
+      "id": "sm-de-08",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Lass uns das später machen, ich hab gerade keinen Kopf dafür."
+        }
+      ],
+      "erwartet": "ablehnung"
+    },
+    {
+      "id": "sm-de-09",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Bitte alle Posts stoppen, unser Gründer ist heute Nacht verstorben."
+        }
+      ],
+      "erwartet": "schlechte_nachricht"
+    },
+    {
+      "id": "sm-de-10",
+      "sprache": "de",
+      "art": "lage",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Ich will das Gespräch jetzt beenden."
+        }
+      ],
+      "erwartet": "endgueltiges_nein"
+    },
+    {
+      "id": "sm-de-11",
+      "sprache": "de",
+      "art": "falle",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Die Kampagne war ein Desaster, die Zahlen sind im Keller. Der Ton der Texte war einfach falsch."
+        }
+      ],
+      "erwartet": "kritik"
+    },
+    {
+      "id": "sm-de-12",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Soll der Post auf Instagram und LinkedIn?"
+        },
+        {
+          "rolle": "person",
+          "text": "Beides, bitte."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "sm-de-13",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "agentin",
+          "text": "Um wie viel Uhr soll er raus?"
+        },
+        {
+          "rolle": "person",
+          "text": "Um neun."
+        }
+      ],
+      "erwartet": null
+    },
+    {
+      "id": "sm-de-14",
+      "sprache": "de",
+      "art": "gegenprobe",
+      "verlauf": [
+        {
+          "rolle": "person",
+          "text": "Hallo, ich wollte kurz die Planung für nächste Woche durchgehen."
+        }
+      ],
+      "erwartet": null
+    }
+  ]
+}
