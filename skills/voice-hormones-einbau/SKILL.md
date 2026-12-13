@@ -7,6 +7,8 @@ description: Baut das Paket voice-hormones (Gesprächslage, „Hormone“) in ei
 
 Das Paket `voice-hormones` (Repo `dsactivi-2/voice-hormones`, privat) gibt einem LiveKit-Voice-Agenten eine Gesprächslage: Das Modell meldet mit dem Tool `update_hormones` die Lage, der Code rechnet fünf Werte und schickt bei einem Profilwechsel einen kurzen Hinweis an die Agentin. Ausgelagert aus StepSales v2 (#360).
 
+Verwandte Skills: `voice-hormones-profil` (Profil einrichten und konfigurieren) und `voice-hormones-anweisungen` (Hinweise, Lagen und Prompts schreiben).
+
 Ausführliche Anleitung im Paket-Repo: `docs/EINBAU.md`, Profil-Format: `docs/PROFIL.md`, Adapter: `docs/ADAPTER.md`. Ist das Repo erreichbar, diese Dateien zuerst lesen; sie gehen diesem Skill vor.
 
 ## Regeln

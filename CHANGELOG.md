@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Skills `voice-hormones-profil` (Profil einrichten und konfigurieren) und `voice-hormones-anweisungen` (Hinweise, Lagen und Prompts schreiben); Plugin und Marktplatz für Claude Code (`.claude-plugin/`), Plugin-Manifest für Codex (`.codex-plugin/`), Anleitung für Claude Code, claude.ai, Codex und Hermes in `docs/SKILLS.md`, Skript `scripts/skill-pakete.sh` für Upload-Pakete.
 - Profil `recruiting_bs` (Entwurf): Recruiting auf Bosnisch, Übersetzung von `recruiting_de` mit gleichen Lagen, Werten und Regeln; Szenarien `benchmark/szenarien/recruiting_bs.json`.
 - Benchmark: erfundene Test-Szenarien je eingebautem Profil unter `benchmark/szenarien/` (Entwurf), Recruiting zusätzlich auf Bosnisch; Test `tests/test_szenarien.py`.
 - Doku: `docs/MODELLE.md`, Recherche (Stufe 1, Entwurf) zu den Kandidaten GPT-Live 1.1 mit Luna, Terra und Sol, Gemini 3.8 Live, Gemini 4 Live, Grok Voice, Claude und Qwen 4 in der Kette; Plan für den Benchmark.

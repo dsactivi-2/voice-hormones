@@ -1,0 +1,14 @@
+{
+  "name": "activi-voice-hormones",
+  "description": "voice-hormones: Skills zum Einbau in Voice- und Chat-Agenten",
+  "owner": {
+    "name": "Denis Selmanovic"
+  },
+  "plugins": [
+    {
+      "name": "voice-hormones",
+      "source": "./",
+      "description": "Einbau, Profil und Anweisungen für voice-hormones"
+    }
+  ]
+}
