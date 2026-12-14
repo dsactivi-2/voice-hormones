@@ -1,20 +1,20 @@
 # Einbau in einen Agenten
 
-Stand: 2026-12-14, voice-hormones 0.3.0, getestet mit `livekit-agents` 1.8.13 (StepSales) und 1.9.2 (dieses Repo).
+Stand: 2026-12-14, voice-hormones 0.3.1, getestet mit `livekit-agents` 1.8.13 (StepSales) und 1.9.2 (dieses Repo).
 
 Der Einbau besteht aus sechs Schritten. Für einen Agenten mit GPT-Live sind es etwa 15 Zeilen Code. Bei allem anderen gilt: Das Modul ist standardmäßig aus, und ausgeschaltet ändert es nichts.
 
 ## 1. Paket installieren
 
 ```bash
-uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.3.0"
+uv add "voice-hormones @ git+https://github.com/dsactivi-2/voice-hormones@v0.3.1"
 ```
 
-Immer eine feste Version (`@v0.3.0`) angeben, nie `main`. Ein Update ist dann eine bewusste Änderung in `pyproject.toml`.
+Immer eine feste Version (`@v0.3.1`) angeben, nie `main`. Ein Update ist dann eine bewusste Änderung in `pyproject.toml`.
 
 Das Repo ist privat. Lokal reicht eine GitHub-Anmeldung (`gh auth login`). Für den Deploy auf LiveKit Cloud muss der Build das Paket holen können. Zwei Wege:
 
-- **Wheel mitliefern (empfohlen):** im Repo von voice-hormones `uv build` ausführen, die Datei `dist/voice_hormones-0.3.0-py3-none-any.whl` in den Agenten legen (z. B. `vendor/`) und mit `uv add vendor/voice_hormones-0.3.0-py3-none-any.whl` eintragen. Kein Zugriff auf GitHub im Build nötig.
+- **Wheel mitliefern (empfohlen):** im Repo von voice-hormones `uv build` ausführen, die Datei `dist/voice_hormones-0.3.1-py3-none-any.whl` in den Agenten legen (z. B. `vendor/`) und mit `uv add vendor/voice_hormones-0.3.1-py3-none-any.whl` eintragen. Kein Zugriff auf GitHub im Build nötig.
 - **Git mit Token:** nur, wenn der Build einen Zugang zu privaten Repos hat. Nicht geprüft.
 
 ## 2. Profil wählen
@@ -153,32 +153,26 @@ So wirkt es:
 - Der Hook `pre_llm_call` gibt in jedem Turn die Anleitung zum Melden und den gültigen Hinweis mit. Hermes hängt das flüchtig an die Nutzer-Nachricht an; der System-Prompt des Agenten bleibt unverändert.
 - Zustand je Gespräch über `conversation_id`. Der Grund wird nie gespeichert oder geloggt.
 
-Einrichten auf dem Rechner, auf dem Hermes läuft:
+Einrichten auf dem Rechner, auf dem Hermes läuft (ab 0.3.1, Plugin bringt den Code selbst mit):
 
 ```bash
-git clone https://github.com/dsactivi-2/voice-hormones ~/voice-hormones
-cd ~/voice-hormones && git checkout <tag>   # feste Version, z. B. die neueste vX.Y.Z mit Hermes-Plugin
-ln -s ~/voice-hormones/integrations/hermes/voice-hormones-lage ~/.hermes/plugins/voice-hormones-lage
+hermes -p <profil> plugins install dsactivi-2/voice-hormones/integrations/hermes/voice-hormones-lage --no-enable
+hermes -p <profil> plugins enable voice-hormones-lage
 ```
 
-In der Umgebung von Hermes setzen (Hermes fragt laut Doku bei `requires_env` danach):
+Einstellungen in `~/.hermes/profiles/<profil>/.env`. Das Plugin liest diese Datei selbst, weil Hermes sie im Gateway-Betrieb nicht in die Umgebung des Prozesses lädt (Issue #11):
 
 | Variable | Wert |
 | --- | --- |
 | `VOICE_HORMONES_ENABLED` | `true` schaltet ein; alles andere: aus, kein Tool, kein Hook |
 | `VOICE_HORMONES_PROFILE` | eingebautes Profil (z. B. `recruiting_bs`) oder Pfad zu einer eigenen TOML-Datei |
-| `VOICE_HORMONES_SRC` | nur nötig, wenn das Plugin nicht im Klon liegt: Pfad zu `<repo>/src` |
+| `VOICE_HORMONES_SRC` | weglassen; nur zum Testen eines anderen Code-Stands |
 
-```bash
-hermes plugins validate ~/.hermes/plugins/voice-hormones-lage
-hermes plugins enable voice-hormones-lage
-```
-
-Danach Hermes neu starten.
+Werte aus der Profil-`.env` gehen vor der Umgebung des Prozesses. Danach Hermes neu starten. Ausführlich: Guide `voice-hormones-hermes`, Abschnitt 3.
 
 Grenzen:
 
-- Hermes verwaltet keine Abhängigkeiten direkt aus Git, und das Repo ist privat. Deshalb lädt das Plugin das Paket aus dem lokalen Klon statt über `python_dependencies`.
+- Hermes verwaltet keine Abhängigkeiten direkt aus Git, und das Repo ist privat. Deshalb liefert das Plugin das Paket unter `_vendor/` mit (erzeugt mit `bash scripts/hermes-vendor.sh`, Test prüft Gleichheit mit `src/`).
 - `pre_llm_call` läuft einmal je Nutzer-Turn. Innerhalb eines Turns wirkt ein neuer Hinweis nur über das Tool-Ergebnis.
 - Der Zustand liegt im Speicher des Hermes-Prozesses (höchstens 500 Gespräche). Nach einem Neustart beginnt jedes Gespräch wieder bei `standard`.
 - Ob der Hook `pre_llm_call` die `conversation_id` mitgibt, sagt die Doku nicht sicher. Der Code nimmt sonst die `session_id` und ordnet sie über das Tool dem Gespräch zu.

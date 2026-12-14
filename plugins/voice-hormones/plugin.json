@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "voice-hormones",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Skills für Coding-Agenten: voice-hormones (Gesprächslage) in LiveKit-Voice- und Chat-Agenten sowie in Hermes-Agenten einbauen, Profil einrichten und konfigurieren, Anweisungen schreiben.",
   "author": {
     "name": "Denis Selmanovic"

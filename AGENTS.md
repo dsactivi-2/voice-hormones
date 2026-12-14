@@ -26,7 +26,7 @@ tests/            ohne Netz; golden_stepsales.json = Verläufe aus StepSales v2
 docs/             EINBAU.md, PROFIL.md, ADAPTER.md, MODELLE.md (Modell-Recherche), SKILLS.md (Plugin je Coding-Agent)
 benchmark/        erfundene Test-Szenarien je Profil (Entwurf)
 integrations/hermes/voice-hormones-lage/  Hermes-Plugin, das Hermes-Agenten eine Gesprächslage gibt
-scripts/          skill-pakete.sh: Upload-Pakete für claude.ai (.plugin, .skill)
+scripts/          skill-pakete.sh: Upload-Pakete für claude.ai (.plugin, .skill); hermes-vendor.sh: Paket ins Hermes-Plugin kopieren (nach jeder Änderung an src/)
 plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Einbau, Profil, Anweisungen, Hermes (docs/SKILLS.md)
 .claude-plugin/   Marktplatz für Claude Code
 .agents/plugins/  Marktplatz für Codex
@@ -49,6 +49,7 @@ plugins/voice-hormones/  Plugin für Claude, Codex und Hermes mit den Skills Ein
 - Versionen nach SemVer; jede Änderung in `CHANGELOG.md`; Releases als Git-Tag `vX.Y.Z`, damit Agenten eine feste Version installieren.
 - Ohne Freigabe des Owners nie: Release-Tag setzen, Force-Push, Löschen.
 - Doku im selben PR: neues Profil → `README.md`, `docs/PROFIL.md`, Tabelle im Skill `voice-hormones-einbau` und Szenarien unter `benchmark/szenarien/`; neuer Adapter → `docs/ADAPTER.md`, `README.md`, `kit.adapter_for` und Test; Plugin oder Skill geändert → `docs/SKILLS.md`.
+- Jede Änderung an `src/voice_hormones/`: danach `bash scripts/hermes-vendor.sh` (Kopie im Hermes-Plugin); `test_vendored_copy_matches_src` schlägt sonst fehl.
 - Neue Version: gleich setzen in `pyproject.toml`, `src/voice_hormones/__init__.py`, `plugins/voice-hormones/plugin.json`, `plugins/voice-hormones/.claude-plugin/plugin.json` und in den Einbau-Befehlen (`@vX.Y.Z` in `README.md`, `docs/EINBAU.md`, Skill `voice-hormones-einbau`); `tests/test_skills.py` prüft die Manifeste.
 
 ## Befehle

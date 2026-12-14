@@ -148,3 +148,124 @@ def test_plugin_template_registers(monkeypatch) -> None:
     module.register(ctx)
     assert "update_hormones" in ctx.tools
     assert "pre_llm_call" in ctx.hooks
+
+
+# ---------------------------------------------------------------- Issue #11
+
+
+def _plugin_module():
+    import importlib.util  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location("voice_hormones_lage_t", PLUGIN / "__init__.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_vendored_copy_matches_src() -> None:
+    """_vendor/ muss gleich src/ sein; sonst: bash scripts/hermes-vendor.sh"""
+    src = ROOT / "src" / "voice_hormones"
+    vendor = PLUGIN / "_vendor" / "voice_hormones"
+
+    def files(base: Path) -> dict[str, bytes]:
+        return {
+            str(p.relative_to(base)): p.read_bytes()
+            for p in sorted(base.rglob("*"))
+            if p.is_file() and p.suffix in {".py", ".toml"}
+        }
+
+    assert files(vendor) == files(src), "bash scripts/hermes-vendor.sh ausführen"
+
+
+def test_settings_profile_env_wins_over_process(tmp_path) -> None:
+    m = _plugin_module()
+    plugin_dir = tmp_path / "profiles" / "marge" / "plugins" / "voice-hormones-lage"
+    plugin_dir.mkdir(parents=True)
+    (tmp_path / "profiles" / "marge" / ".env").write_text(
+        "# Kommentar\n"
+        "OTHER_SECRET=nicht-lesen\n"
+        "export VOICE_HORMONES_ENABLED=true\n"
+        'VOICE_HORMONES_PROFILE="support_de"\n'
+        "VOICE_HORMONES_SRC=/x/src  # Notiz\n",
+        encoding="utf-8",
+    )
+    values, source = m.settings(
+        plugin_dir, {"VOICE_HORMONES_PROFILE": "recruiting_bs", "VOICE_HORMONES_ENABLED": "false"}
+    )
+    assert values == {
+        "VOICE_HORMONES_ENABLED": "true",
+        "VOICE_HORMONES_PROFILE": "support_de",
+        "VOICE_HORMONES_SRC": "/x/src",
+    }
+    assert source.endswith(".env")
+
+
+def test_settings_without_values_is_off(tmp_path) -> None:
+    m = _plugin_module()
+    plugin_dir = tmp_path / "profiles" / "x" / "plugins" / "voice-hormones-lage"
+    plugin_dir.mkdir(parents=True)
+    values, source = m.settings(plugin_dir, {})
+    assert values == {} and source == "keine"
+
+
+def test_installed_copy_loads_without_repo_and_livekit(tmp_path) -> None:
+    """Wie nach „hermes plugins install“: Kopie unter profiles/<p>/plugins/, .env daneben."""
+    import shutil  # noqa: PLC0415
+
+    profile = tmp_path / "profiles" / "marge"
+    dst = profile / "plugins" / "voice-hormones-lage"
+    shutil.copytree(PLUGIN, dst, ignore=shutil.ignore_patterns("__pycache__"))
+    (profile / ".env").write_text(
+        "VOICE_HORMONES_ENABLED=true\nVOICE_HORMONES_PROFILE=recruiting_bs\n", encoding="utf-8"
+    )
+    code = f"""
+import importlib.util, sys
+sys.modules['livekit'] = None; sys.modules['livekit.agents'] = None
+sys.path = [p for p in sys.path if 'voice-hormones' not in p and 'site-packages' not in p]
+assert 'voice_hormones' not in sys.modules
+class Ctx:
+    tools = {{}}; hooks = {{}}
+    def register_tool(self, *, name, toolset, schema, handler, **kw): self.tools[name] = schema
+    def register_hook(self, name, cb): self.hooks[name] = cb
+spec = importlib.util.spec_from_file_location('lage', {str(dst / "__init__.py")!r})
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+ctx = Ctx(); m.register(ctx)
+import voice_hormones
+assert '_vendor' in voice_hormones.__file__, voice_hormones.__file__
+assert 'update_hormones' in ctx.tools and 'pre_llm_call' in ctx.hooks
+print('ok')
+"""
+    env = {"PATH": "/usr/bin:/bin"}
+    out = subprocess.run(
+        [sys.executable, "-I", "-c", code], check=True, capture_output=True, text=True, env=env
+    )
+    assert out.stdout.strip() == "ok"
+
+
+def test_installed_copy_stays_off_without_settings(tmp_path) -> None:
+    import shutil  # noqa: PLC0415
+
+    profile = tmp_path / "profiles" / "nova"
+    dst = profile / "plugins" / "voice-hormones-lage"
+    shutil.copytree(PLUGIN, dst, ignore=shutil.ignore_patterns("__pycache__"))
+    code = f"""
+import importlib.util, sys
+sys.modules['livekit'] = None
+class Ctx:
+    tools = {{}}
+    def register_tool(self, **kw): self.tools[kw['name']] = 1
+    def register_hook(self, *a): self.tools['hook'] = 1
+spec = importlib.util.spec_from_file_location('lage', {str(dst / "__init__.py")!r})
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+ctx = Ctx(); m.register(ctx)
+assert ctx.tools == {{}}, ctx.tools
+print('ok')
+"""
+    out = subprocess.run(
+        [sys.executable, "-I", "-c", code],
+        check=True,
+        capture_output=True,
+        text=True,
+        env={"PATH": "/usr/bin:/bin"},
+    )
+    assert out.stdout.strip() == "ok"

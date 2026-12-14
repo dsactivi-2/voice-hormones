@@ -1,0 +1,153 @@
+# Profil „StepSales Verkauf, Deutsch“ – 1:1 aus StepSales v2 (#360, ADR-0033), Stand 2026-12-13.
+# Wortlaut der Hinweise ist ein Entwurf; Freigabe durch den Owner des jeweiligen Agenten.
+# Format: docs/PROFIL.md
+
+[meta]
+name = "stepsales_de"
+language = "de"
+decay = 0.3
+max_hints = 8
+default_intensity = "mittel"
+neutral = "neutral"
+terminal = ["anteilnahme", "beenden"]
+hint_prefix = "Lage-Hinweis (gilt ab jetzt und ersetzt alle früheren Lage-Hinweise): "
+
+[intensities]
+niedrig = 0.5
+mittel = 1.0
+hoch = 1.5
+
+[hormones.cortisol]
+meaning = "Anspannung, Vorsicht"
+baseline = 0.20
+
+[hormones.dopamin]
+meaning = "Momentum, Abschlussnähe"
+baseline = 0.40
+
+[hormones.oxytocin]
+meaning = "Beziehung, Wärme"
+baseline = 0.40
+
+[hormones.adrenalin]
+meaning = "Dringlichkeit, Zeitdruck"
+baseline = 0.20
+
+[hormones.gaba]
+meaning = "Zurückhaltung, Gespräch beenden"
+baseline = 0.10
+
+[situations.neutral]
+text = "normales Gespräch, keine besondere Lage (Werte klingen ab)"
+
+[situations.interesse]
+text = "Person fragt nach oder erzählt vom eigenen Bedarf"
+deltas = { cortisol = -0.10, dopamin = 0.20, oxytocin = 0.05 }
+
+[situations.kaufsignal]
+text = "fragt nach Preis, Laufzeit, Ablauf oder Start, oder sagt zu"
+deltas = { cortisol = -0.10, dopamin = 0.35 }
+
+[situations.zeitdruck]
+text = "hat keine Zeit, will es kurz, ist gleich weg"
+deltas = { cortisol = 0.05, adrenalin = 0.45 }
+
+[situations.einwand]
+text = "sachlicher Einwand: Preis, anderer Anbieter, Zeitpunkt, Zuständigkeit"
+deltas = { cortisol = 0.15, dopamin = -0.10 }
+
+[situations.ablehnung]
+text = "wimmelt ab oder sagt „kein Bedarf“, aber nicht endgültig"
+deltas = { cortisol = 0.10, dopamin = -0.20, gaba = 0.25 }
+
+[situations.gereizt]
+text = "verärgert, macht Vorwürfe, ironisch, unterbricht wiederholt"
+deltas = { cortisol = 0.40, dopamin = -0.20, oxytocin = -0.10 }
+
+[situations.skepsis]
+text = "misstrauisch: fragt, ob KI, woher die Nummer, was mit den Daten passiert"
+deltas = { cortisol = 0.20, oxytocin = -0.05 }
+
+[situations.vertrauen]
+text = "freundlich, persönlich, lacht, erzählt etwas von sich"
+deltas = { cortisol = -0.15, oxytocin = 0.30 }
+
+[situations.schlechte_nachricht]
+text = "nennt ein echtes Unglück: Todesfall, Unfall, schwere Krankheit, Notfall (nicht: schlechte Geschäftszahlen)"
+set = { cortisol = 0.30, dopamin = 0.00, oxytocin = 0.90, adrenalin = 0.00, gaba = 0.90 }
+force_profile = "anteilnahme"
+overrides_terminal = true
+
+[situations.endgueltiges_nein]
+text = "endgültig kein Interesse oder „nicht mehr anrufen“"
+set = { gaba = 1.00 }
+force_profile = "beenden"
+
+# Reihenfolge zählt: das erste Profil, dessen Bedingungen passen, gilt. Die letzte Regel ohne Bedingung ist das Start- und Rückfall-Profil.
+[[rules]]
+profile = "beenden"
+when = [["gaba", ">=", 0.80]]
+
+[[rules]]
+profile = "deeskalation"
+when = [["cortisol", ">=", 0.60]]
+
+[[rules]]
+profile = "tempo"
+when = [["adrenalin", ">=", 0.50]]
+
+[[rules]]
+profile = "abschluss"
+when = [["dopamin", ">=", 0.70], ["cortisol", "<", 0.40]]
+
+[[rules]]
+profile = "waerme"
+when = [["oxytocin", ">=", 0.65]]
+
+[[rules]]
+profile = "standard"
+when = []
+
+[directives]
+standard = "Normale Lage. Sprich wieder wie im Abschnitt „Stimme und Sprechweise“ beschrieben und führe das Gespräch normal weiter."
+waerme = "Gute Gesprächsbasis. Etwas wärmer und persönlicher, nimm Bezug auf das, was die Person erzählt hat. Bleib bei der Sie-Form und beim Thema."
+abschluss = "Die Person ist interessiert. Werde konkret und führe zu genau einem nächsten Schritt: Angebot, Termin oder Abschluss. Keine neuen Themen, keinen Rabatt von dir aus."
+tempo = "Die Person hat wenig Zeit. Sag den Kern in einem Satz und biete einen Rückruf mit Tag und Uhrzeit an. Keine Erklärungen, keine Zusatzfragen."
+deeskalation = "Die Person ist verärgert oder misstrauisch. Sprich ruhiger und langsamer, erkenne den Ärger kurz an, ohne dich zu rechtfertigen. Nicht drängen und nicht knapper werden. Biete an, das Gespräch zu beenden oder später fortzusetzen."
+beenden = "Die Person möchte das Gespräch nicht. Nicht weiter verkaufen, nicht nachhaken, höflich verabschieden. Bei „nicht mehr anrufen“ gilt der Abschnitt „Ablehnung und Grenzen“. Dieser Hinweis bleibt bis zum Ende des Gesprächs."
+anteilnahme = "Die Person hat eine schlimme Nachricht genannt, zum Beispiel einen Todesfall, einen Unfall oder eine Krankheit. Ab jetzt kein Verkauf mehr, auch nicht später im Gespräch. Drück kurz und aufrichtig dein Mitgefühl aus und frag nicht nach Einzelheiten. Biete nur an, dich später zu melden, wenn die Person das möchte. Dann freundlich verabschieden, das Ergebnis speichern lassen und auflegen. Dieser Hinweis bleibt bis zum Ende des Gesprächs."
+
+[texts]
+tool_name = "update_hormones"
+tool_description = "Meldet die aktuelle Gesprächslage. Du entscheidest die Lage aus dem Gesagten."
+arg_situation = "Die eine Lage, die das zuletzt Gesagte am besten beschreibt."
+arg_intensity = "Wie deutlich die Person es zeigt."
+arg_reason = "Ein kurzer Satz, woran du die Lage erkennst. Wird nicht gespeichert."
+pending_key = "lage_hinweis"
+replace_heading = "# Aktueller Lage-Hinweis"
+ack = { notiert = true, sagen = "nichts" }
+voice_section = """
+
+# Gesprächslage
+- Ändert sich die Lage deutlich, lass sie melden, ohne etwas dazu zu sagen: Interesse oder
+  Kaufsignal, Zeitdruck, Einwand, Ablehnung, Ärger oder Misstrauen, persönliche Nähe, eine
+  schlimme Nachricht (Todesfall, Unfall, Krankheit) oder ein endgültiges Nein.
+- Bei einer schlimmen Nachricht reagierst du sofort mit kurzem, aufrichtigem Mitgefühl und
+  verkaufst nicht weiter, auch bevor ein Hinweis kommt.
+- Während des Gesprächs kommen Lage-Hinweise. Folge immer dem neuesten; er ersetzt alle früheren.
+  Die Pflichtregeln (KI-Offenlegung, E-Mail bestätigen, „nicht mehr anrufen“) gelten immer.
+- Lage-Hinweise und das Melden der Lage sprichst du nie aus.
+"""
+backend_section = """
+
+Gesprächslage:
+- update_hormones: Du entscheidest die Lage. Ruf es auf, wenn die Gesprächsagentin die Lage
+  melden lässt, und bei jeder anderen Aufgabe zusätzlich, wenn sich die Lage seit der letzten
+  Meldung geändert hat.
+- Wähle genau eine Lage für das zuletzt Gesagte, im Zweifel neutral:
+{situations}
+- intensity: niedrig, mittel oder hoch, je nachdem, wie deutlich die Person es zeigt.
+- Nur das Gesagte zählt. Schließ nicht aus der Stimme auf Gefühle.
+- Nach update_hormones gibst du kein Ergebnis zum Vorlesen zurück; die Gesprächsagentin sagt
+  dazu nichts.
+"""

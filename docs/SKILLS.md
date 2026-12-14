@@ -83,7 +83,7 @@ Prüfen:
 hermes plugins validate ~/voice-hormones/plugins/voice-hormones
 ```
 
-Die Skills heißen in Hermes `voice-hormones:voice-hormones-einbau` usw. Für ein privates Repo nimmt Hermes `GITHUB_TOKEN` oder `GH_TOKEN`, sonst die Anmeldung von `gh`, sonst die Git-Zugangsdaten.
+Die Skills heißen in Hermes `voice-hormones:voice-hormones-einbau` usw. Laut Hermes-Doku stehen Skills aus Plugins nicht im Skill-Index und nicht in `hermes skills list`; das Modell lädt sie nur ausdrücklich mit `skill_view("voice-hormones:<skill>")`. Dafür muss im Profil der Toolset `skills` an sein (`hermes -p <profil> tools enable --platform cli skills`, je Plattform). Im Auftrag den Skill deshalb mit Namen nennen. Für ein privates Repo nimmt Hermes `GITHUB_TOKEN` oder `GH_TOKEN`, sonst die Anmeldung von `gh`, sonst die Git-Zugangsdaten.
 
 Ohne Plugin geht es auch: in `~/.hermes/config.yaml` unter `skills.external_dirs` den Ordner `~/voice-hormones/plugins/voice-hormones/skills` eintragen.
 
