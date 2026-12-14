@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- [Recherche zu Wissen und Verkaufsmethodik für Voice-Agents](docs/forschung/WISSEN-RECHERCHE.md) als Entwurf mit Architekturvorschlag und Testplan für Vertrieb und Recruiting.
+
 ## [0.3.1] – 2026-12-14
 
 ### Fixed
