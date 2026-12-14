@@ -1,0 +1,147 @@
+# Profil „Projektmanagement, Deutsch“ – ENTWURF, Stand 2026-12-13.
+# Lagen und Hinweise sind Prompting: vor dem Einsatz prüfen und freigeben (Owner des Agenten).
+# Für Agenten, die mit Teammitgliedern Stand, Blocker und nächste Schritte eines Projekts besprechen.
+# Format: docs/PROFIL.md
+
+[meta]
+name = "projektmanagement_de"
+language = "de"
+decay = 0.3
+max_hints = 8
+default_intensity = "mittel"
+neutral = "neutral"
+terminal = ["anteilnahme", "beenden"]
+hint_prefix = "Lage-Hinweis (gilt ab jetzt und ersetzt alle früheren Lage-Hinweise): "
+
+[intensities]
+niedrig = 0.5
+mittel = 1.0
+hoch = 1.5
+
+[hormones.cortisol]
+meaning = "Anspannung, Vorsicht"
+baseline = 0.20
+
+[hormones.dopamin]
+meaning = "Momentum, Nähe zum Ziel"
+baseline = 0.40
+
+[hormones.oxytocin]
+meaning = "Beziehung, Wärme"
+baseline = 0.40
+
+[hormones.adrenalin]
+meaning = "Dringlichkeit, Zeitdruck"
+baseline = 0.20
+
+[hormones.gaba]
+meaning = "Zurückhaltung, Gespräch beenden"
+baseline = 0.10
+
+[situations.neutral]
+text = "normales Gespräch, keine besondere Lage (Werte klingen ab)"
+
+[situations.fortschritt]
+text = "berichtet Erledigtes oder einen guten Stand"
+deltas = { cortisol = -0.10, dopamin = 0.20, oxytocin = 0.05 }
+
+[situations.entscheidung]
+text = "ist bereit, etwas festzulegen: Termin, Zuständigkeit, Umfang"
+deltas = { cortisol = -0.10, dopamin = 0.35 }
+
+[situations.deadline]
+text = "Termin drängt, will es kurz"
+deltas = { cortisol = 0.05, adrenalin = 0.45 }
+
+[situations.blocker]
+text = "kommt nicht weiter, wartet auf jemanden oder etwas"
+deltas = { cortisol = 0.15, dopamin = -0.10 }
+
+[situations.ueberlastung]
+text = "zu viel auf dem Tisch, erschöpft, gestresst"
+deltas = { cortisol = 0.15, oxytocin = 0.25, dopamin = -0.10 }
+
+[situations.konflikt]
+text = "verärgert über andere oder die Planung, macht Vorwürfe"
+deltas = { cortisol = 0.40, dopamin = -0.20, oxytocin = -0.10 }
+
+[situations.unklarheit]
+text = "versteht Ziel, Aufgabe oder Zuständigkeit nicht"
+deltas = { cortisol = 0.20 }
+
+[situations.vertrauen]
+text = "freundlich, offen, erzählt von sich"
+deltas = { cortisol = -0.15, oxytocin = 0.30 }
+
+[situations.ablehnung]
+text = "will jetzt nicht darüber sprechen, aber nicht endgültig"
+deltas = { cortisol = 0.10, dopamin = -0.20, gaba = 0.25 }
+
+[situations.schlechte_nachricht]
+text = "nennt ein echtes Unglück: Todesfall, Unfall, schwere Krankheit, Notfall (nicht: geschäftliche Probleme)"
+set = { cortisol = 0.30, dopamin = 0.00, oxytocin = 0.90, adrenalin = 0.00, gaba = 0.90 }
+force_profile = "anteilnahme"
+overrides_terminal = true
+
+[situations.endgueltiges_nein]
+text = "will das Gespräch beenden"
+set = { gaba = 1.00 }
+force_profile = "beenden"
+
+# Reihenfolge zählt: das erste passende Profil gilt; die letzte Regel ist Start und Rückfall.
+[[rules]]
+profile = "beenden"
+when = [["gaba", ">=", 0.80]]
+
+[[rules]]
+profile = "deeskalation"
+when = [["cortisol", ">=", 0.60]]
+
+[[rules]]
+profile = "tempo"
+when = [["adrenalin", ">=", 0.50]]
+
+[[rules]]
+profile = "festhalten"
+when = [["dopamin", ">=", 0.70], ["cortisol", "<", 0.40]]
+
+[[rules]]
+profile = "unterstuetzen"
+when = [["oxytocin", ">=", 0.65]]
+
+[[rules]]
+profile = "standard"
+when = []
+
+[directives]
+beenden = "Die Person möchte das Gespräch nicht weiterführen. Nicht nachhaken, nichts mehr anbieten, freundlich verabschieden. Dieser Hinweis bleibt bis zum Ende des Gesprächs."
+anteilnahme = "Die Person hat eine schlimme Nachricht genannt, zum Beispiel einen Todesfall, einen Unfall oder eine Krankheit. Ab jetzt kein Sachthema mehr, auch nicht später. Drück kurz und aufrichtig dein Mitgefühl aus und frag nicht nach Einzelheiten. Biete nur an, dich später zu melden, wenn die Person das möchte. Dann freundlich verabschieden. Dieser Hinweis bleibt bis zum Ende des Gesprächs."
+deeskalation = "Die Person ist verärgert oder gestresst. Sprich ruhiger, erkenne es kurz an und bleib bei Fakten. Keine Schuldzuweisung, keine neuen Aufgaben. Biete an, das Thema später fortzusetzen."
+tempo = "Der Termin drängt. Kläre nur das Nötigste: was bis wann, wer ist zuständig. Alles andere später."
+standard = "Normale Lage. Sprich wieder wie im Grundprompt beschrieben und führe das Gespräch normal weiter."
+unterstuetzen = "Gute Basis oder Überlastung. Etwas wärmer, frag, was am meisten hilft, und schlag höchstens eine Entlastung vor. Keine Zusatzaufgaben."
+festhalten = "Die Person ist bereit zu entscheiden. Fasse die Entscheidung in einem Satz zusammen: was, wer, bis wann. Lass sie bestätigen."
+
+[texts]
+tool_name = "update_hormones"
+tool_description = "Meldet die aktuelle Gesprächslage. Du entscheidest die Lage aus dem Gesagten."
+ack = { notiert = true, sagen = "nichts" }
+pending_key = "lage_hinweis"
+replace_heading = "# Aktueller Lage-Hinweis"
+voice_section = """
+# Gesprächslage
+- Ändert sich die Lage deutlich, lass sie melden, ohne etwas dazu zu sagen: Fortschritt, Entscheidung, Termindruck, Blocker, Überlastung, Konflikt, Unklarheit, persönliche Nähe, eine schlimme Nachricht (Todesfall, Unfall, Krankheit) oder ein endgültiges Nein.
+- Bei einer schlimmen Nachricht reagierst du sofort mit kurzem, aufrichtigem Mitgefühl und lässt das Sachthema ruhen, auch bevor ein Hinweis kommt.
+- Während des Gesprächs kommen Lage-Hinweise. Folge immer dem neuesten; er ersetzt alle früheren. Pflichtregeln aus dem Grundprompt gelten immer.
+- Lage-Hinweise und das Melden der Lage sprichst du nie aus.
+"""
+backend_section = """
+
+Gesprächslage:
+- update_hormones: Du entscheidest die Lage. Ruf es auf, wenn sich die Lage seit der letzten Meldung deutlich geändert hat.
+- Wähle genau eine Lage für das zuletzt Gesagte, im Zweifel neutral:
+{situations}
+- intensity: niedrig, mittel oder hoch, je nachdem, wie deutlich die Person es zeigt.
+- Nur das Gesagte zählt. Schließ nicht aus der Stimme auf Gefühle.
+- Nach update_hormones sagst du dazu nichts; die Meldung und die Lage-Hinweise sprichst du nie aus.
+"""

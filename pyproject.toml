@@ -1,6 +1,6 @@
 [project]
 name = "voice-hormones"
-version = "0.3.0"
+version = "0.3.1"
 description = "Gesprächslage als Zustand aus Hormonwerten für LiveKit-Voice-Agents: ein Kern, Adapter je Modell, ein Profil je Agent"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"

@@ -35,7 +35,7 @@ Die vollständige Logik, alle Befehle und die Tabelle „Wunsch → Änderung“
 6. **Prüfen:** `pruefen` muss OK melden. Die sechs Pflicht-Verläufe mit `simulieren` durchspielen (Guide, Abschnitt 4.4).
 7. **Szenarien schreiben** im Format von `benchmark/szenarien/*.json`, mit Gegenprobe, Falle und Ironie.
 8. **Vorlegen:** Was wurde geändert, warum, mit Ausgabe von `simulieren`. Auf Freigabe warten.
-9. **Einbauen** (Guide, Abschnitt 3): Klon, Symlink nach `~/.hermes/plugins/`, `hermes plugins validate`, `enable`. In der Umgebung des Ziel-Agenten `VOICE_HORMONES_PROFILE=<Datei>` setzen, zuerst ohne `VOICE_HORMONES_ENABLED`, Neustart, Gegenprobe. Danach `true`, Neustart, Test.
+9. **Einbauen** (Guide, Abschnitt 3): `hermes -p <profil> plugins install …/integrations/hermes/voice-hormones-lage` mit fester Version ab `v0.3.1`, dann `enable`. Einstellungen in `~/.hermes/profiles/<profil>/.env`, nicht in `~/.hermes/.env`. Zuerst nur `VOICE_HORMONES_PROFILE`, Neustart, Gegenprobe. Danach `VOICE_HORMONES_ENABLED=true`, Neustart, Test. Für `skill_view` muss im Profil der Toolset `skills` an sein.
 10. **Festhalten:** Commit bzw. Tag von voice-hormones, Profil-Datei, Datum, Ergebnis der Tests.
 
 ## Befehle (im Klon, ohne LiveKit)

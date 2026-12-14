@@ -1,7 +1,7 @@
 # Guide für Hermes: Gesprächslage („Hormone“) in Hermes-Agenten einbauen und anpassen
 
 **Für wen:** einen Hermes-Agenten, der als Bauagent arbeitet und anderen Hermes-Agenten (z. B. Telegram-Bots für Support, Sales, Kundensupport) eine Gesprächslage gibt.
-**Stand:** 2026-12-14, voice-hormones ab Commit `a45120e` (`main`). Das Hermes-Plugin ist ein **Entwurf**: Es wurde gegen die Hermes-Doku gebaut und ist in einem laufenden Hermes noch nicht getestet.
+**Stand:** 2026-12-14, voice-hormones 0.3.1. Das Hermes-Plugin ist ein **Entwurf**: Es wurde gegen die Hermes-Doku gebaut und ist in einem laufenden Hermes noch nicht getestet.
 **Quelle der Wahrheit:** das Repo `dsactivi-2/voice-hormones`, vor allem `docs/PROFIL.md`, `docs/EINBAU.md` und die Profile unter `src/voice_hormones/profiles/`. Passt dieser Guide nicht zum Repo, gilt das Repo. Melde den Widerspruch.
 
 ---
@@ -140,36 +140,35 @@ Für einen Sales-Bot, der nicht StepSales ist, kopierst du `stepsales_de` in ein
 
 ## 3. Einbau in einen Hermes-Agenten
 
-### 3.1 Vorbereiten (auf dem Rechner, auf dem der Ziel-Hermes läuft)
+### 3.1 Installieren (auf dem Rechner, auf dem der Ziel-Hermes läuft)
+
+Ab Version 0.3.1 bringt das Plugin den Code selbst mit (`_vendor/`). Ein Klon des Repos ist nicht mehr nötig.
 
 ```bash
-git clone https://github.com/dsactivi-2/voice-hormones ~/voice-hormones
-cd ~/voice-hormones && git log -1 --oneline     # Stand festhalten; sobald es einen Tag mit Hermes-Plugin gibt: git checkout <tag>
-python3 --version                               # mindestens 3.11 (tomllib)
+hermes -p <profil> plugins install dsactivi-2/voice-hormones/integrations/hermes/voice-hormones-lage --no-enable
+hermes -p <profil> plugins list --plain --no-bundled | grep voice-hormones-lage   # Version und pinned@<commit> prüfen
+hermes -p <profil> plugins enable voice-hormones-lage
 ```
 
-Das Repo ist privat. Hermes kann Abhängigkeiten nicht direkt aus Git installieren. Deshalb lädt das Plugin den Code aus dem Klon (`<repo>/src`). Liegt das Plugin woanders, setze `VOICE_HORMONES_SRC=<repo>/src`.
+Immer eine feste Version (Tag `vX.Y.Z`, ab `v0.3.1`) nehmen. Wie man bei `hermes plugins install` einen Tag festlegt, mit `hermes plugins install --help` nachsehen. Das Repo ist privat: Hermes braucht `GITHUB_TOKEN`/`GH_TOKEN`, eine Anmeldung von `gh` oder Git-Zugangsdaten.
 
-### 3.2 Plugin verlinken, prüfen, einschalten
+Alternative für Entwicklung: Klon und Symlink nach `~/.hermes/profiles/<profil>/plugins/voice-hormones-lage`. Dann lädt das Plugin ebenfalls den mitgelieferten Code.
 
-```bash
-ln -s ~/voice-hormones/integrations/hermes/voice-hormones-lage ~/.hermes/plugins/voice-hormones-lage
-hermes plugins validate ~/.hermes/plugins/voice-hormones-lage
-hermes plugins enable voice-hormones-lage
-```
+### 3.2 Einstellungen je Profil
 
-### 3.3 Umgebung des Ziel-Agenten
+Die Einstellungen gehören in die `.env` **des Profils**: `~/.hermes/profiles/<profil>/.env`. Das Plugin liest diese Datei selbst. Grund: Laut Hermes-Code (`hermes_cli/env_loader.py`) wird die `.env` eines Profils im Gateway-Betrieb nicht in die Umgebung des Prozesses geladen.
 
 | Variable | Wert |
 | --- | --- |
 | `VOICE_HORMONES_ENABLED` | `true` schaltet ein; fehlt sie oder steht etwas anderes da: aus |
 | `VOICE_HORMONES_PROFILE` | Name eines eingebauten Profils (`support_de`) **oder** Pfad zu einer eigenen TOML-Datei |
-| `VOICE_HORMONES_SRC` | nur, wenn das Plugin nicht im Klon liegt |
+| `VOICE_HORMONES_SRC` | **weglassen.** Nur zum Testen eines anderen Code-Stands; zeigt dann auf einen Ordner, der `voice_hormones` enthält |
 
-Danach Hermes neu starten.
+Vorrang: Werte aus der `.env` des Profils gehen vor Werten aus der Umgebung des Prozesses (z. B. `~/.hermes/.env`). Das Plugin liest aus der `.env` nur diese drei Schlüssel.
 
-**Mehrere Agenten auf einem Rechner:** Profil und Schalter kommen aus der Umgebung des Hermes-Prozesses. Jeder Agent braucht deshalb seine eigene Umgebung, wenn er ein anderes Profil haben soll.
-*Annahme, nicht geprüft:* Hermes trennt Agenten über eigene Prozesse bzw. ein eigenes Hermes-Home mit eigenem `plugins/`-Ordner. Das prüfst du vorher in der Hermes-Doku. Teilen sich zwei Agenten einen Prozess, haben sie dasselbe Profil.
+Danach Hermes neu starten. Im Log steht dann eine Zeile `voice-hormones-lage: Einstellungen aus <Datei>, an=True, Profil=<profil>`.
+
+**Mehrere Agenten:** Jedes Profil mit eigenem Plugin-Ordner liest seine eigene `.env`. So bekommt jedes Profil sein eigenes Profil und seinen eigenen Schalter. Ein Profil ohne die Werte bleibt aus.
 
 ### 3.4 Prüfen, ob es wirkt
 
@@ -297,8 +296,10 @@ Die eingebauten Profile sind für Stimme geschrieben: „sprichst du nie aus“,
 
 | Beobachtung | Ursache | Lösung |
 | --- | --- | --- |
-| Tool erscheint nicht | `VOICE_HORMONES_ENABLED` nicht `true`, kein Profil gesetzt, oder Hermes nicht neu gestartet | Umgebung prüfen, neu starten; Log: „voice-hormones off“ bzw. „no profile set“ |
-| Warnung „Paket voice_hormones nicht gefunden, Plugin bleibt aus“ | Klon nicht gefunden | `VOICE_HORMONES_SRC=<repo>/src` setzen |
+| Tool erscheint nicht | `VOICE_HORMONES_ENABLED` nicht `true`, kein Profil gesetzt, Toolset `voice_hormones` nicht in `platform_toolsets`, oder Hermes nicht neu gestartet | Profil-`.env` und `hermes -p <profil> tools list` prüfen, neu starten; Log: „voice-hormones off“ bzw. „no profile set“ |
+| `skill_view` fehlt, Skills aus dem Plugin nicht ladbar | Toolset `skills` im Profil aus | `hermes -p <profil> tools enable --platform cli skills` (und je Plattform, z. B. `telegram`) |
+| Warnung „Paket voice_hormones nicht gefunden, Plugin bleibt aus“ | Plugin älter als 0.3.1 oder `VOICE_HORMONES_SRC` zeigt auf einen falschen Ordner | auf `v0.3.1` oder neuer aktualisieren; `VOICE_HORMONES_SRC` entfernen |
+| Werte in der Profil-`.env`, trotzdem aus | Plugin älter als 0.3.1, oder Plugin liegt nicht unter `<profil>/plugins/` | aktualisieren; Logzeile „Einstellungen aus …“ prüfen |
 | Bot bleibt dauerhaft in einem Profil | Grundwert über der Schwelle | 4.2, wichtigste Regel |
 | Bot schreibt den Hinweis oder „Lage gemeldet“ in den Chat | `voice_section` nicht auf Chat angepasst | 4.6 |
 | Nach Neustart ist alles wieder `standard` | Zustand nur im Speicher | ist so gewollt |

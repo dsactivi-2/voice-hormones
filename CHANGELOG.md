@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.3.1] – 2026-12-14
+
+### Fixed
+- Hermes-Plugin `voice-hormones-lage` (Issue #11): Lädt jetzt auch nach `hermes plugins install` (Kopie ohne Klon). Das Paket liegt mitgeliefert unter `_vendor/` (Skript `scripts/hermes-vendor.sh`, Test prüft Gleichheit mit `src/`). Reihenfolge beim Laden: `VOICE_HORMONES_SRC`, `_vendor/`, installiertes Paket, Klon.
+- Einstellungen werden zusätzlich aus der `.env` des Hermes-Profils gelesen (`<profil>/plugins/…` → `<profil>/.env`), weil Hermes sie im Gateway-Betrieb nicht in die Umgebung des Prozesses lädt. Profil-Werte gehen vor. Es werden nur die drei Schlüssel `VOICE_HORMONES_*` gelesen.
+
+### Changed
+- Guide `voice-hormones-hermes`, `docs/EINBAU.md` und Plugin-README: Installation mit `hermes plugins install`, Einstellungen je Profil, Toolset `skills` für `skill_view`.
+
 ## [0.3.0] – 2026-12-14
 
 ### Added
