@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "voice-hormones-berater",
+  "version": "0.5.3",
+  "description": "Hormon-Berater für voice-hormones in einem Plugin: Berater-Agent, Dosierung, Ablauf sowie die Skills für Profil, Anweisungen, Einbau (LiveKit) und Hermes.",
+  "author": {
+    "name": "Denis Selmanovic (activi)"
+  },
+  "keywords": ["voice-hormones", "voice-agent", "hormone", "gespraechslage", "dosierung", "livekit", "hermes"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "voice-hormones-berater",
+        "shortDescription": "Hormone für Voice- und Chat-Agenten auswählen, dosieren, eintragen und einbauen",
+        "developerName": "Denis Selmanovic",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Welche Hormone braucht dieser Agent?",
+          "Schalte adrenalin in diesem Profil ab.",
+          "Der Agent wirkt pushy, was ändere ich im Profil?",
+          "Wie gehe ich beim Hormon-Profil vor?"
+        ]
+      }
+    }
+  }
+}

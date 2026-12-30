@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hormon-Regler</title>
+<meta name="claude:search" content="Interaktiver Regler für künstliche Hormone eines Voice-Agents. Man schaltet Hormone wie Dopamin, Serotonin, Cortisol oder Oxytocin ein, stellt sie mit Schiebereglern ein und bekommt live eine Beschreibung des Gesprächsverhaltens, abgeleitete Achsen wie Tempo, Wärme und Geduld sowie Dosierungs-Hinweise aus der Forschung. Gehört zum Projekt voice-hormones und zum Sheet Hormon-Katalog. Ähnlich einem Mischpult oder Equalizer für Agent-Persönlichkeit.">
+<style>
+:root{
+  /* Plan: Laborpult — kühles Graublau, eine Bernstein-Akzentfarbe, Mono-Ziffern; links Reglerkarten, rechts klebende Auswertung */
+  --bg:#f4f5f7; --panel:#ffffff; --ink:#1c2330; --muted:#5d6675; --line:#d9dde3;
+  --accent:#b35c00; --accent-soft:#f6e3cd;
+  --ok:#2e7d46; --warn:#a06a00; --crit:#b3362a;
+  --track:#e3e6ea;
+  --font-body:"Source Sans 3",system-ui,sans-serif; --font-disp:"Spline Sans Mono",monospace;
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181d; --panel:#1e2229; --ink:#e8eaee; --muted:#9aa3b0; --line:#343a44;
+    --accent:#e09440; --accent-soft:#3a2c1a;
+    --ok:#6fbf8a; --warn:#d8a84a; --crit:#e07a6e; --track:#2a2f37; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181d; --panel:#1e2229; --ink:#e8eaee; --muted:#9aa3b0; --line:#343a44;
+  --accent:#e09440; --accent-soft:#3a2c1a;
+  --ok:#6fbf8a; --warn:#d8a84a; --crit:#e07a6e; --track:#2a2f37; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+header.top{padding:20px 16px 8px;max-width:1180px;margin:0 auto}
+header.top h1{font-family:var(--font-disp);font-size:1.5rem;margin:0 0 4px;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);max-width:68ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets button{font:600 .85rem var(--font-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+.presets button:focus-visible,input:focus-visible,.copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<header class="top">
+  <h1>Hormon-Regler für Voice-Agents</h1>
+  <p>Hormone einschalten, Pegel 0–100 einstellen, rechts erscheint das Gesprächsverhalten. Die Wechselwirkungen und Dosierungsregeln stammen aus den Papern des Hormon-Katalogs (P-Nummern). Enter beschreibt die aktuelle Einstellung.</p>
+  <div class="presets" id="presets" role="group" aria-label="Voreinstellungen">
+    <button data-preset="neutral">Neutral</button>
+    <button data-preset="telesales">Telesales (Abschluss)</button>
+    <button data-preset="support">Support (deeskalierend)</button>
+    <button data-preset="recruiting">Recruiting (warm)</button>
+  </div>
+</header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:12px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.card.inactive{opacity:.55}
+.card .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card .row1 label.name{font-weight:700;cursor:pointer}
+.badge{font:600 .7rem var(--font-body);padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.rel{color:var(--ok);border-color:var(--ok)}
+.badge.vll{color:var(--warn);border-color:var(--warn)}
+.card .refs{margin-left:auto;font:500 .72rem var(--font-disp);color:var(--muted)}
+.card .row2{display:flex;align-items:center;gap:12px;margin-top:6px}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.val{font:700 1rem var(--font-disp);font-variant-numeric:tabular-nums;width:2.6ch;text-align:right}
+.eff{font:500 .75rem var(--font-disp);color:var(--muted);min-width:9ch}
+.eff b{color:var(--accent);font-weight:700}
+.card .hint{margin:4px 0 0;font-size:.8rem;color:var(--muted)}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+</style>
+<main>
+  <section class="cards" id="cards" aria-label="Hormone"></section>
+
+  <style>
+  .out{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+  @media (max-width:860px){.out{position:static}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .panel h2{font-family:var(--font-disp);font-size:.95rem;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  #profil{font-size:1.15rem;font-weight:700;margin:0;text-wrap:balance}
+  .axes{display:grid;grid-template-columns:11ch 1fr 7ch;gap:6px 10px;align-items:center;font-size:.85rem}
+  .axes .bar{height:8px;border-radius:4px;background:var(--track);position:relative;overflow:hidden}
+  .axes .bar i{position:absolute;inset:0;right:auto;background:var(--accent);border-radius:4px;transition:width .2s}
+  .axes .lab{color:var(--muted)}
+  .axes .word{font:600 .78rem var(--font-body);text-align:right}
+  #desc p{margin:0 0 10px;font-size:.95rem}
+  #desc p:last-child{margin-bottom:0}
+  #desc b{color:var(--accent)}
+  .warns{display:flex;flex-direction:column;gap:8px}
+  .warn{border-left:3px solid var(--warn);padding:6px 10px;font-size:.85rem;background:var(--accent-soft);border-radius:0 6px 6px 0}
+  .warn.crit{border-left-color:var(--crit)}
+  .warn.ok{border-left-color:var(--ok);background:transparent;border:1px solid var(--line);border-left:3px solid var(--ok)}
+  .warn .src{font:500 .72rem var(--font-disp);color:var(--muted);white-space:nowrap}
+  .copybtn{font:600 .85rem var(--font-body);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .copybtn:hover{border-color:var(--accent)}
+  footer.note{grid-column:1/-1;color:var(--muted);font-size:.8rem}
+  .flash{animation:fl .5s}
+  @keyframes fl{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:none}}
+  </style>
+  <section class="out" aria-live="polite">
+    <div class="panel"><h2>Kurzprofil</h2><p id="profil"></p></div>
+    <div class="panel"><h2>Abgeleitete Gesprächsachsen</h2><div class="axes" id="axes"></div></div>
+    <div class="panel" id="descPanel"><h2>Verhalten mit dieser Einstellung</h2><div id="desc"></div>
+      <p style="margin:12px 0 0"><button class="copybtn" id="copy">Beschreibung kopieren</button> <span id="copied" style="font-size:.8rem;color:var(--ok)"></span></p>
+    </div>
+    <div class="panel"><h2>Dosierungs-Hinweise</h2><div class="warns" id="warns"></div></div>
+  </section>
+
+  <footer class="note">Kein festes Budget: die Summe der Pegel ist frei, aber Serotonin hemmt Dopamin (P07), Oxytocin puffert Cortisol (P11), und hohes Cortisol zieht Adrenalin nach (P01). „Wirksam“ zeigt den Pegel nach diesen Wechselwirkungen. Quellen und Details: Sheet „Hormon-Katalog voice-hormones“, Tabs Katalog und Dosierung. Die Verhaltenssätze sind Ableitungen für Voice-Agents, keine Zitate aus den Papern.</footer>
+</main>
+
+<script>
+const H = [
+ {id:'da',  name:'Dopamin', badge:'rel', refs:'P01 P05 P07', def:50, on:true,
+  hint:'Antrieb, Neugier, Belohnung',
+  txt:['wenig Eigenantrieb: antwortet, treibt das Gespräch aber nicht und lässt Gelegenheiten liegen',
+       'gesunder Antrieb: greift Gelegenheiten auf und stellt interessierte Nachfragen',
+       'energiegeladen und neugierig: treibt das Gespräch voran, probiert neue Ansätze und geht ins Risiko (P07)']},
+ {id:'se',  name:'Serotonin', badge:'rel', refs:'P05 P07 P08', def:50, on:true,
+  hint:'Geduld, Gelassenheit; hemmt Dopamin (P07)',
+  txt:['ungeduldig und dünnhäutig: drängt, reagiert empfindlich auf Rückschläge',
+       'gelassen: lässt ausreden und bleibt bei Einwänden ruhig',
+       'sehr ruhig bis passiv: große Geduld, wartet ab und drängt nie — bremst zugleich den Antrieb (P07)']},
+ {id:'ne',  name:'Noradrenalin', badge:'rel', refs:'P07 P08 P16', def:50, on:true,
+  hint:'Fokus, Wachsamkeit, Filter',
+  txt:['entspannt, aber leicht abschweifend: längere Antworten, lässt sich ablenken',
+       'aufmerksam: bleibt beim Thema und reagiert prompt',
+       'hochfokussiert: kurze, zielgerichtete Sätze, blendet alles Nebensächliche aus (P07)']},
+ {id:'co',  name:'Cortisol', badge:'rel', refs:'P05 P06 P17', def:40, on:true,
+  hint:'Stress baut sich langsam auf und hält an (P17)',
+  txt:['unbekümmert: experimentiert frei und hält sich wenig an Skripte',
+       'wach und sorgfältig: hält sich ans Playbook und bleibt dabei flexibel (P06: Optimum)',
+       'angespannt: klammert sich an Regeln und Skript, vermeidet jedes Risiko und wird knapper (P17)']},
+ {id:'ot',  name:'Oxytocin', badge:'rel', refs:'P05 P10 P11', def:50, on:true,
+  hint:'Wärme, Bindung; puffert Cortisol (P11)',
+  txt:['sachlich und distanziert: kaum persönliche Ansprache',
+       'freundlich: geht auf die Person ein und spiegelt sie',
+       'sehr warm: viel Empathie, persönliche Du/Wir-Ansprache, tröstet und verbindet (P05) und federt Stress ab (P11)']},
+ {id:'ad',  name:'Adrenalin', badge:'vll', refs:'P01 P05 P15', def:30, on:false,
+  hint:'kurzer Erregungs-Spike, klingt schnell ab',
+  txt:['kein zusätzlicher Schub: Erregung kommt nur aus Noradrenalin',
+       'spürbare Dringlichkeit: zieht bei Ereignissen das Tempo kurz an',
+       'getrieben: hohes Sprechtempo, sehr kurze Sätze, drängt auf sofortige Reaktion']},
+ {id:'ach', name:'Acetylcholin', badge:'vll', refs:'P07 P09 P16', def:50, on:false,
+  hint:'wie schnell Neues übernommen wird (Lernrate, P09)',
+  txt:['träge beim Umschalten: bleibt lange beim alten Thema und Stand',
+       'übernimmt Korrekturen und Themenwechsel in normalem Tempo',
+       'sehr schnelle Aufnahme: übernimmt neue Infos sofort und verwirft Altes schnell']},
+ {id:'avp', name:'Vasopressin', badge:'vll', refs:'P01', def:30, on:false,
+  hint:'Abgrenzung bei Angriff (P01: Aggression)',
+  txt:['weicht Konfrontation aus',
+       'setzt Grenzen, wenn es nötig wird',
+       'konfrontativ: wird bei Angriffen kurz und bestimmt und verteidigt die Position']},
+ {id:'te',  name:'Testosteron', badge:'vll', refs:'P06 P12', def:40, on:false,
+  hint:'Dominanz, Durchsetzung (P12: D1)',
+  txt:['zurückhaltend: überlässt der Gegenseite die Führung',
+       'selbstbewusst: vertritt den eigenen Vorschlag klar',
+       'dominant: übernimmt die Führung, überwindet Einwände und sucht aktiv den Abschluss (P12) — kann drückend wirken']},
+ {id:'en',  name:'Endorphin', badge:'vll', refs:'P05 P14', def:40, on:false,
+  hint:'Zufriedenheit nach Erfolg; in P05 fast deckungsgleich mit Dopamin',
+  txt:['nüchterner Grundton',
+       'leichter, zufriedener Grundton',
+       'gelöst und humorvoll: feiert Erfolge hörbar mit']},
+];
+
+const cards = document.getElementById('cards');
+for (const h of H){
+  const d = document.createElement('div');
+  d.className = 'card'; d.id = 'card-'+h.id;
+  d.innerHTML =
+   '<div class="row1"><input type="checkbox" id="on-'+h.id+'" '+(h.on?'checked':'')+' aria-label="'+h.name+' aktiv">'+
+   '<label class="name" for="on-'+h.id+'">'+h.name+'</label>'+
+   '<span class="badge '+h.badge+'">'+(h.badge==='rel'?'relevant':'vielleicht')+'</span>'+
+   '<span class="refs">'+h.refs+'</span></div>'+
+   '<div class="row2"><input type="range" id="lv-'+h.id+'" min="0" max="100" step="5" value="'+h.def+'" aria-label="'+h.name+' Pegel">'+
+   '<span class="val" id="v-'+h.id+'">'+h.def+'</span><span class="eff" id="e-'+h.id+'"></span></div>'+
+   '<p class="hint">'+h.hint+'</p>';
+  cards.appendChild(d);
+}
+
+const $ = id => document.getElementById(id);
+const lv = id => +$('lv-'+id).value;
+const on = id => $('on-'+id).checked;
+const clamp = x => Math.max(0, Math.min(100, Math.round(x)));
+const band = v => v < 35 ? 0 : v <= 65 ? 1 : 2;
+
+const PRESETS = {
+ neutral:    {da:[50,1],se:[50,1],ne:[50,1],co:[40,1],ot:[50,1],ad:[30,0],ach:[50,0],avp:[30,0],te:[40,0],en:[40,0]},
+ telesales:  {da:[70,1],se:[40,1],ne:[60,1],co:[35,1],ot:[55,1],ad:[30,0],ach:[55,0],avp:[30,0],te:[55,1],en:[40,0]},
+ support:    {da:[45,1],se:[70,1],ne:[40,1],co:[35,1],ot:[75,1],ad:[20,0],ach:[60,0],avp:[25,0],te:[25,0],en:[45,0]},
+ recruiting: {da:[65,1],se:[55,1],ne:[45,1],co:[25,1],ot:[70,1],ad:[25,0],ach:[55,0],avp:[25,0],te:[35,0],en:[50,0]},
+};
+document.getElementById('presets').addEventListener('click', e=>{
+  const p = PRESETS[e.target.dataset?.preset]; if(!p) return;
+  for (const id in p){ $('lv-'+id).value = p[id][0]; $('on-'+id).checked = !!p[id][1]; }
+  render(true);
+});
+
+function effective(){
+  const E = {};
+  for (const h of H) E[h.id] = on(h.id) ? lv(h.id) : null;
+  // P07: Serotonin hemmt Dopamin (Projektion −1,0)
+  if (E.da!=null && E.se!=null) E.da = clamp(lv('da') * (1 - 0.4*lv('se')/100));
+  // P11: Oxytocin puffert Cortisol (hebt die Stressschwelle)
+  if (E.co!=null && E.ot!=null) E.co = clamp(lv('co') * (1 - 0.4*lv('ot')/100));
+  // P01: Stresskette — hohes Cortisol zieht Adrenalin nach
+  if (E.ad!=null && E.co!=null) E.ad = clamp(Math.max(lv('ad'), 0.35*E.co));
+  return E;
+}
+
+const AXES = [
+ ['Tempo','ruhig','schnell'], ['Satzlänge','knapp','ausführlich'], ['Wärme','sachlich','herzlich'],
+ ['Geduld','drängt','wartet'], ['Initiative','reaktiv','treibt ab­schluss­nah'], ['Regeltreue','frei','skripttreu']
+];
+function axes(E){
+  const t = (id,w) => E[id]==null ? 0 : w*(E[id]-50);
+  return {
+   'Tempo':      clamp(50 + t('ne',.35)+t('ad',.3)+t('da',.15)-t('se',.25)),
+   'Satzlänge':  clamp(50 - t('ne',.35)-t('ad',.25)-t('co',.2)+t('se',.2)),
+   'Wärme':      clamp(50 + t('ot',.5)+t('en',.15)+t('da',.1)-t('avp',.15)-t('te',.1)),
+   'Geduld':     clamp(50 + t('se',.4)+t('ot',.25)-t('ad',.3)-t('ne',.15)-t('te',.1)),
+   'Initiative': clamp(50 + t('da',.35)+t('te',.3)+t('avp',.15)-t('co',.25)-t('se',.15)),
+   'Regeltreue': clamp(50 + t('co',.45)+t('se',.15)-t('da',.2)-t('te',.1)),
+  };
+}
+
+function profil(A, E){
+  const w = [];
+  w.push(A['Wärme']>=62 ? 'Warm' : A['Wärme']<=38 ? 'Sachlich' : 'Freundlich');
+  w.push(A['Tempo']>=62 ? 'schnell' : A['Tempo']<=38 ? 'ruhig' : 'im mittleren Tempo');
+  if (A['Initiative']>=62) w.push('treibt zum Abschluss');
+  else if (A['Initiative']<=38) w.push('lässt sich führen');
+  if (A['Regeltreue']>=62) w.push('hält sich strikt ans Skript');
+  if (E.co!=null && E.co>65) w.push('angespannt');
+  return w.join(', ') + '.';
+}
+
+function describe(E, A){
+  const ps = [];
+  const order = ['da','se','ot','ne','co','ad','ach','avp','te','en'];
+  const grund = [], stress = [], extra = [];
+  for (const id of order){
+    if (E[id]==null) continue;
+    const h = H.find(x=>x.id===id);
+    const s = h.txt[band(E[id])];
+    if (['da','se','ot','en'].includes(id)) grund.push('<b>'+h.name+' '+E[id]+'</b>: '+s);
+    else if (['co','ad','ne'].includes(id)) stress.push('<b>'+h.name+' '+E[id]+'</b>: '+s);
+    else extra.push('<b>'+h.name+' '+E[id]+'</b>: '+s);
+  }
+  if (grund.length) ps.push('<p><b>Grundton.</b> '+grund.join('. ')+'.</p>');
+  if (stress.length) ps.push('<p><b>Tempo, Fokus und Anspannung.</b> '+stress.join('. ')+'.</p>');
+  if (extra.length) ps.push('<p><b>Durchsetzung und Lernen.</b> '+extra.join('. ')+'.</p>');
+  // Kombinationen
+  const k = [];
+  if (E.da!=null && E.co!=null && E.da>65 && E.co>65) k.push('Hoher Antrieb unter hoher Anspannung wirkt getrieben und fahrig.');
+  if (E.ot!=null && ((E.te??0)>65 || (E.avp??0)>65) && E.ot>65) k.push('Starke Wärme und starke Dominanz beißen sich: der Agent wirkt wechselhaft.');
+  if (E.ne!=null && E.ad!=null && E.ne>70 && E.ad>70) k.push('Sehr hohes Tempo: Gefahr, die Gegenseite zu überfahren.');
+  if (k.length) ps.push('<p><b>Zusammenspiel.</b> '+k.join(' ')+'</p>');
+  if (!ps.length) ps.push('<p>Kein Hormon aktiv: der Agent spricht neutral, ohne Färbung.</p>');
+  return ps.join('');
+}
+
+function warnings(E){
+  const w = [];
+  const act = H.filter(h=>on(h.id)).length;
+  if (E.co!=null){
+    if (E.co>=40 && E.co<=60) w.push(['ok','Wirksames Cortisol liegt im Optimum 40–60 (umgekehrtes U: beste Leistung im mittleren Fenster).','P06']);
+    else if (E.co>60) w.push(['crit','Wirksames Cortisol über 60: der Agent kippt in starre Regeltreue und vermeidet alles Riskante.','P17']);
+    else w.push(['warn','Wirksames Cortisol unter 40: sehr frei, hält sich wenig an Playbook und Compliance-Sätze.','P06']);
+  }
+  if (E.da!=null && on('se') && lv('se')>60 && lv('da')>60) w.push(['warn','Serotonin hemmt Dopamin: von Dopamin '+lv('da')+' kommen nur '+E.da+' durch. Entweder Serotonin senken oder Dopamin höher dosieren.','P07']);
+  if (E.co!=null && on('ot') && lv('ot')>60 && lv('co')>50) w.push(['ok','Oxytocin puffert das Cortisol: wirksam '+E.co+' statt '+lv('co')+' (soziale Pufferung).','P11']);
+  if (on('en') && on('da') && Math.abs(lv('en')-lv('da'))<20) w.push(['warn','Endorphin und Dopamin sind fast deckungsgleich eingestellt — in HELT waren ihre Zielwerte ohnehin fast identisch. Eines reicht vermutlich.','P05']);
+  if (act>6) w.push(['warn',act+' Hormone aktiv. Drei statt sechs hielten in HELT 83 % der Genauigkeit; mehr Achsen machen das Verhalten schwerer vorhersagbar.','P05']);
+  if (act && H.filter(h=>on(h.id)&&lv(h.id)>=80).length>=3) w.push(['crit','Mehrere Pegel über 80: Hormone sollen färben, nicht ersetzen (Modulationsstärke in HELT bei 0,2–0,3 geklemmt). Extremwerte sparsam einsetzen.','P05']);
+  if (!w.length) w.push(['ok','Keine Auffälligkeit bei dieser Einstellung.','']);
+  return w;
+}
+
+function plainText(E, A){
+  let out = 'Hormon-Einstellung Voice-Agent\n';
+  for (const h of H) if (on(h.id)) out += '- '+h.name+': '+lv(h.id)+(E[h.id]!==lv(h.id)?' (wirksam '+E[h.id]+')':'')+'\n';
+  out += '\nVerhalten:\n'+document.getElementById('desc').innerText+'\n\nAchsen: ';
+  out += Object.entries(A).map(([k,v])=>k+' '+v).join(', ');
+  return out;
+}
+
+let lastA = {};
+function render(flash){
+  const E = effective();
+  for (const h of H){
+    $('card-'+h.id).classList.toggle('inactive', !on(h.id));
+    $('v-'+h.id).textContent = lv(h.id);
+    const e = $('e-'+h.id);
+    e.innerHTML = (E[h.id]!=null && E[h.id]!==lv(h.id)) ? 'wirksam <b>'+E[h.id]+'</b>' : '';
+  }
+  const A = axes(E); lastA = A;
+  const ax = $('axes'); ax.innerHTML = '';
+  for (const [name, lo, hi] of AXES){
+    const v = A[name];
+    ax.insertAdjacentHTML('beforeend',
+      '<span class="lab">'+name+'</span><span class="bar" role="img" aria-label="'+name+' '+v+' von 100"><i style="width:'+v+'%"></i></span>'+
+      '<span class="word">'+(v>=62?hi:v<=38?lo:'mittel')+'</span>');
+  }
+  $('profil').textContent = profil(A, E);
+  $('desc').innerHTML = describe(E, A);
+  const wr = $('warns'); wr.innerHTML = '';
+  for (const [cls, text, src] of warnings(E))
+    wr.insertAdjacentHTML('beforeend','<div class="warn '+cls+'">'+text+(src?' <span class="src">'+src+'</span>':'')+'</div>');
+  if (flash){ const p = $('descPanel'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); p.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+}
+
+document.addEventListener('input', e=>{ if(e.target.matches('input')) render(false); });
+document.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); render(true); } });
+$('copy').addEventListener('click', ()=>{
+  const t = plainText(effective(), lastA);
+  navigator.clipboard?.writeText(t).then(
+    ()=>{ $('copied').textContent='kopiert'; setTimeout(()=>$('copied').textContent='',2000); },
+    ()=>{ $('copied').textContent='Kopieren nicht erlaubt — Text markieren und selbst kopieren'; });
+});
+render(false);
+</script>
+</body>
+</html>

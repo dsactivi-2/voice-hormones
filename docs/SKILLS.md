@@ -109,3 +109,5 @@ Gelesen am 2026-12-13:
 - Hermes, Plugins (Installation, Unterordner, privates Repo, Aktivieren): <https://hermesagent.com/docs/user-guide/features/plugins>
 - Hermes, Plugin-Entwicklung (Agent Plugins 1.0.0, `validate`, `doctor`): <https://hermesagent.com/docs/developer-guide/plugins>
 - Hermes, Skills (`external_dirs`): <https://hermesagent.com/docs/user-guide/features/skills>
+
+Gemeinsamer Entwicklungsmarktplatz für voice-hormones 0.3.1 und voice-hormones-berater 0.5.3. Im lokalen Checkout installieren: `codex plugin marketplace add .`, dann `codex plugin add voice-hormones-berater@activi-voice-hormones`.

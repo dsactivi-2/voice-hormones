@@ -1,0 +1,14 @@
+{
+  "name": "activi-voice-hormones-berater",
+  "description": "Hormon-Berater für voice-hormones",
+  "owner": {
+    "name": "Denis Selmanovic"
+  },
+  "plugins": [
+    {
+      "name": "voice-hormones-berater",
+      "source": "./",
+      "description": "Berater-Agent, Dosierung, Ablauf und Skills für Profil, Anweisungen, Einbau und Hermes"
+    }
+  ]
+}

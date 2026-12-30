@@ -24,3 +24,7 @@ jobs:
       - run: uv run ruff format --check src tests
       - run: uv run pytest
       - run: uv run python -m voice_hormones liste
+      - name: Berater und Laufzeit auf Übereinstimmung prüfen
+        run: |
+          uv run python plugins/voice-hormones-berater/tests/check.py
+          uv run python plugins/voice-hormones-berater/tests/paket.py .

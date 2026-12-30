@@ -47,3 +47,5 @@
 - Charakter je Agent: `install(..., baseline={...})` bzw. `HormoneProfile.tuned()`.
 - Kommandozeile: `liste`, `neu`, `pruefen`, `tabellen`, `simulieren`.
 - Doku: `README.md`, `docs/EINBAU.md`, `docs/PROFIL.md`, `docs/ADAPTER.md`, `AGENTS.md`; Skill `skills/voice-hormones-einbau`.
+
+Gemeinsamer Entwicklungsmarktplatz für voice-hormones 0.3.1 und voice-hormones-berater 0.5.2. Im lokalen Checkout installieren: `codex plugin marketplace add .`, dann `codex plugin add voice-hormones-berater@activi-voice-hormones`.

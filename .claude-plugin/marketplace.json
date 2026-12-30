@@ -9,6 +9,11 @@
       "name": "voice-hormones",
       "source": "./plugins/voice-hormones",
       "description": "Einbau, Profil und Anweisungen für voice-hormones"
+    },
+    {
+      "name": "voice-hormones-berater",
+      "source": "./plugins/voice-hormones-berater",
+      "description": "Beratung und Profilwahl für LiveKit-Agenten"
     }
   ]
 }
