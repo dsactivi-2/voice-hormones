@@ -65,3 +65,5 @@ Die beiden Nachschlagedateien liegen im Skill und werden bei Bedarf gelesen. Ein
 ## Der Hormon-Regler
 
 Ein Artefakt außerhalb des Repos. Es zeigt ein Forschungsmodell mit zehn Hormonen von 0 bis 100 und Wechselwirkungen, die das Paket nicht rechnet. Es dient dazu, einen Charakter zu beschreiben. Die Übertragung auf das Paket steht in `voice-hormones-dosierung`, Abschnitt „Der Hormon-Regler“. Was das Paket tut, zeigt nur `simulieren`.
+
+Der DS-Scripts-Wizard ab 1.3.0 übernimmt das freigegebene TOML-Profil über --hormonprofil in den versionierten Build. Das Berater-Plugin bleibt beim Entwickler.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "voice-hormones-berater",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Hormon-Berater für voice-hormones in einem Plugin: Berater-Agent, Dosierung, Ablauf sowie die Skills für Profil, Anweisungen, Einbau (LiveKit) und Hermes.",
   "author": {
     "name": "Denis Selmanovic (activi)"

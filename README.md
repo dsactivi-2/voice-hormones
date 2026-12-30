@@ -106,4 +106,4 @@ uv run ruff check src tests && uv run ruff format --check src tests
 
 ## Berater für die Entwicklung
 
-Der gemeinsame Marktplatz enthält voice-hormones-berater 0.5.2. Er berät zu Profilen und Dosierung. In den LiveKit-Worker kommt ausschließlich das Wheel von voice-hormones. Der Berater unter plugins/voice-hormones-berater wird im selben CI-Lauf gegen die Engine geprüft.
+Der gemeinsame Marktplatz enthält voice-hormones-berater 0.5.3. Er berät zu Profilen und Dosierung. In den LiveKit-Worker kommt ausschließlich das Wheel von voice-hormones. Der Berater unter plugins/voice-hormones-berater wird im selben CI-Lauf gegen die Engine geprüft.

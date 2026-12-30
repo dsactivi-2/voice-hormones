@@ -71,3 +71,7 @@
 ## [0.1.0] – 2026-12-19
 
 - Agent `hormon-berater` als einzelnes Plugin.
+
+## [0.5.3]
+
+Die Einbauanleitung beschreibt die Übergabe eines freigegebenen deutschen Profils an den Agenten-Wizard.

@@ -38,3 +38,5 @@ Stand 2026-12-20, Plugin 0.5.2, gegen voice-hormones 0.3.1 (Commit 3f9d3ba). Pyt
 - Hermes 0.19.0 hat keinen Befehl `hermes plugins validate`. Der Guide aus dem Paket-Repo nennt in seiner Abschluss-Liste „`validate` OK“; gemeint sein kann nur `pruefen` des Profils.
 - Der Hormon-Regler zeigt ein anderes Modell als das Paket (siehe `docs/ENTSCHEIDUNGEN.md`, E7).
 - Das Repo `dsactivi-2/voice-hormones` ist öffentlich lesbar; seine Doku nennt es privat.
+
+Zusätzlicher Abgleich für Plugin 0.5.3 mit voice-hormones 0.3.1: Strukturprüfung und 736 Paketprüfungen einschließlich 32 Dosierungsrezepten erfolgreich.

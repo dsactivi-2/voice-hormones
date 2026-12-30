@@ -60,3 +60,5 @@ Das Artefakt [Hormon-Regler](https://claude.ai/artifact/9FJ9NegKyQT6DDYyMzfj5r) 
 - Der Berater schlägt vor, du entscheidest. `stepsales_de` wird nie geändert, nur kopiert.
 - Simulation zeigt, welches Profil gilt. Wie es klingt, zeigt nur ein Gespräch.
 - Keine echten Personen, Gespräche oder Transkripte in Profilen und Tests.
+
+Der DS-Scripts-Wizard ab 1.3.0 übernimmt das freigegebene TOML-Profil über --hormonprofil in den versionierten Build. Das Berater-Plugin bleibt beim Entwickler.

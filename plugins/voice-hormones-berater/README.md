@@ -2,7 +2,7 @@
 
 Ein Plugin für Coding-Agenten (Claude Desktop, Claude Code, Codex, Hermes), das ein Hormon-Profil für [voice-hormones](https://github.com/dsactivi-2/voice-hormones) vom ersten Gedanken bis zum Einbau begleitet: beraten, dosieren, eintragen, Hinweise schreiben, einbauen.
 
-Stand: Version 0.5.2, passend zum Paket voice-hormones v0.3.1. Text für Coding-Agenten; einziger Code ist der Hermes-Einstieg, der die Skills anmeldet.
+Stand: Version 0.5.3, passend zum Paket voice-hormones v0.3.1. Text für Coding-Agenten; einziger Code ist der Hermes-Einstieg, der die Skills anmeldet.
 
 ## Wofür
 

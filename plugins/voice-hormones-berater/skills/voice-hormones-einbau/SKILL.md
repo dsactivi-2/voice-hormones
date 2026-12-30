@@ -133,3 +133,7 @@ Im PR: welches Profil und wer es freigegeben hat, Modell und Adapter, Schalter-Q
 - [ ] `kit.session_tags()` am Ende
 - [ ] Tests im Agenten-Repo grün
 - [ ] Vergleich mit und ohne Modul geplant oder gelaufen
+
+## DS-Scripts Agenten-Wizard
+
+Für Standardprofile beim Anlegen oder Bearbeiten die Gesprächsrolle wählen. Für ein individuell abgestimmtes deutsches Profil nach Freigabe die TOML-Datei mit --hormonprofil an den DS-Scripts-Wizard übergeben (ab ds-wizards 1.3.0). Die gespeicherte Kopie gehört zur Build-Version. Vor einem Deploy den Worker mit und ohne Modul anhand eines synthetischen Gesprächs prüfen.
