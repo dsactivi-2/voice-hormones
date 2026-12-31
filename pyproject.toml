@@ -3,7 +3,7 @@ name = "voice-hormones"
 version = "0.3.1"
 description = "Gesprächslage als Zustand aus Hormonwerten für LiveKit-Voice-Agents: ein Kern, Adapter je Modell, ein Profil je Agent"
 readme = "README.md"
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.15,<3.16"
 dependencies = [
     "livekit-agents>=1.8.13,<2",
 ]
